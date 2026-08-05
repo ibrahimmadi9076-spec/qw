@@ -1,0 +1,451 @@
+﻿<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>كلية القانون | جامعة الحاضرة - فرع بنغازي</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config Integration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "error-container": "#ffdad6",
+                "outline": "#74777f",
+                "inverse-surface": "#233144",
+                "on-secondary-fixed-variant": "#574500",
+                "surface-container-low": "#eff4ff",
+                "outline-variant": "#c4c6cf",
+                "surface-bright": "#f8f9ff",
+                "on-primary": "#ffffff",
+                "on-tertiary-container": "#9c9fa1",
+                "on-secondary-container": "#745c00",
+                "on-secondary-fixed": "#241a00",
+                "surface-container-highest": "#d5e3fd",
+                "on-primary-fixed": "#001b3c",
+                "on-primary-container": "#86a0cd",
+                "surface-variant": "#d5e3fd",
+                "on-tertiary-fixed-variant": "#444749",
+                "secondary": "#735c00",
+                "surface-tint": "#455f88",
+                "secondary-fixed-dim": "#e9c349",
+                "on-primary-fixed-variant": "#2d476f",
+                "primary-fixed-dim": "#adc7f7",
+                "primary-container": "#1a365d",
+                "on-surface-variant": "#43474e",
+                "tertiary-fixed": "#e0e3e5",
+                "surface-container-lowest": "#ffffff",
+                "primary": "#002045",
+                "surface-container-high": "#dde9ff",
+                "on-error": "#ffffff",
+                "primary-fixed": "#d6e3ff",
+                "surface-container": "#e6eeff",
+                "surface": "#f8f9ff",
+                "on-tertiary": "#ffffff",
+                "on-tertiary-fixed": "#191c1e",
+                "inverse-primary": "#adc7f7",
+                "tertiary-container": "#333638",
+                "on-error-container": "#93000a",
+                "surface-dim": "#ccdbf4",
+                "on-secondary": "#ffffff",
+                "secondary-container": "#fed65b",
+                "on-background": "#0d1c2f",
+                "background": "#f8f9ff",
+                "inverse-on-surface": "#ebf1ff",
+                "secondary-fixed": "#ffe088",
+                "error": "#ba1a1a",
+                "tertiary-fixed-dim": "#c4c7c9",
+                "tertiary": "#1d2123",
+                "on-surface": "#0d1c2f"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "gutter": "24px",
+                "base-unit": "8px",
+                "margin-mobile": "16px",
+                "margin-desktop": "40px",
+                "container-max": "1280px"
+            },
+            "fontFamily": {
+                "display-lg": ["Cairo"],
+                "body-lg": ["Cairo"],
+                "label-sm": ["Cairo"],
+                "display-lg-mobile": ["Cairo"],
+                "body-md": ["Cairo"],
+                "headline-md": ["Cairo"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8f9ff;
+        }
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .academic-card {
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .academic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.04);
+        }
+        .law-gradient {
+            background: linear-gradient(135deg, #002045 0%, #1a365d 100%);
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Top Navigation Bar (Shared Component Strategy) -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 max-w-container-max mx-auto bg-surface/80 backdrop-blur-md border-b border-outline-variant shadow-sm glass-nav">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary">جامعة الحاضرة - فرع بنغازي</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">الرئيسية</a>
+<a class="text-secondary border-b-2 border-secondary pb-1 font-bold font-body-md text-body-md" href="#">الكليات</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">القبول</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">الأبحاث</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">عن الجامعة</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-xl font-bold hover:scale-95 transition-transform active:scale-90">بوابة الطالب</button>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary text-3xl">menu</span>
+</div>
+</div>
+</nav>
+<!-- Side Navigation (Mobile Hidden, Layout Anchor) -->
+<aside class="hidden lg:flex flex-col w-64 fixed right-0 top-20 bottom-0 p-4 bg-surface-container-low border-r border-outline-variant shadow-md z-40">
+<div class="flex items-center gap-3 mb-12 p-2">
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center text-on-primary shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">balance</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary leading-tight">كلية القانون</h2>
+<p class="text-label-sm font-label-sm text-outline">التميز في التعليم القانوني</p>
+</div>
+</div>
+<div class="space-y-2">
+<a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container rounded-lg font-bold transition-transform hover:translate-x-[-4px]" href="#about">
+<span class="material-symbols-outlined">info</span>
+<span class="font-body-md text-body-md">حول الكلية</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-transform hover:translate-x-[-4px]" href="#departments">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-body-md text-body-md">الأقسام العلمية</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-transform hover:translate-x-[-4px]" href="#faculty">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-body-md text-body-md">أعضاء التدريس</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-transform hover:translate-x-[-4px]" href="#facilities">
+<span class="material-symbols-outlined">apartment</span>
+<span class="font-body-md text-body-md">المرافق التعليمية</span>
+</a>
+</div>
+<div class="mt-auto p-4 bg-secondary-container rounded-xl">
+<p class="text-on-secondary-container font-bold mb-2">استفسارات القبول؟</p>
+<button class="w-full bg-primary text-on-primary py-2 rounded-lg text-label-sm font-label-sm">تواصل معنا</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:mr-64 pt-20">
+<!-- Hero Section -->
+<section class="relative h-[500px] w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A majestic, high-ceilinged legal library with dark mahogany shelves stretching to the ceiling, filled with leather-bound law books. The lighting is warm and intellectual, with sunlight streaming through large arched windows, creating a prestigious and academic atmosphere. The color palette is dominated by deep blues and rich golds, reflecting the university's brand identity. Professional, cinematic architectural photography." style="background-image: url('https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg')"></div>
+<div class="absolute inset-0 bg-primary/60 backdrop-blur-[2px]"></div>
+<div class="relative z-10 h-full flex flex-col justify-center px-margin-desktop max-w-4xl">
+<span class="inline-block bg-secondary text-on-secondary px-4 py-1 rounded-full text-label-sm font-label-sm mb-6 w-fit">جامعة الحاضرة - منارة القانون</span>
+<h1 class="text-display-lg font-display-lg text-on-primary mb-6 leading-tight">كلية القانون<br/><span class="text-secondary-fixed">بناء قادة العدالة والمستقبل</span></h1>
+<p class="text-body-lg font-body-lg text-on-primary/90 max-w-2xl">تلتزم كلية القانون بتقديم تعليم قانوني رصين يجمع بين التراث الفقهي العريق والممارسة القانونية المعاصرة، لتخرّيج أجيال قادرة على صون الحقوق وإرساء قيم العدالة.</p>
+</div>
+</section>
+<!-- About & Bento Stats -->
+<section class="py-20 px-margin-desktop max-w-container-max mx-auto" id="about">
+<div class="bento-grid">
+<div class="col-span-12 lg:col-span-8 bg-white p-10 rounded-xl academic-card border-t-2 border-secondary">
+<h2 class="text-headline-md font-headline-md text-primary mb-6">رسالة الكلية</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant leading-relaxed">
+                        تأسست كلية القانون بجامعة الحاضرة لتكون مركزاً للإشعاع المعرفي والقانوني في ليبيا. نهدف إلى تنمية التفكير النقدي لدى طلابنا وتزويدهم بالمهارات التحليلية والعملية اللازمة للنجاح في السلك القضائي، المحاماة، والعمل الدبلوماسي. برامجنا الأكاديمية معتمدة وتواكب التطورات التشريعية المحلية والدولية.
+                    </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+<div class="p-6 bg-surface-container rounded-xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-3">gavel</span>
+<h4 class="font-bold text-primary">الممارسة العملية</h4>
+<p class="text-label-sm">محاكم صورية أسبوعية</p>
+</div>
+<div class="p-6 bg-surface-container rounded-xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-3">auto_stories</span>
+<h4 class="font-bold text-primary">مكتبة متخصصة</h4>
+<p class="text-label-sm">+50,000 مرجع قانوني</p>
+</div>
+<div class="p-6 bg-surface-container rounded-xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-3">verified</span>
+<h4 class="font-bold text-primary">اعتماد دولي</h4>
+<p class="text-label-sm">معايير تعليمية عالمية</p>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="bg-primary p-8 rounded-xl text-on-primary shadow-xl flex-1 flex flex-col justify-center">
+<h3 class="text-headline-md font-headline-md mb-2">عدد الطلاب</h3>
+<div class="text-6xl font-black text-secondary-fixed">1,200+</div>
+<p class="text-body-md opacity-80 mt-4">طالب وطالبة في مختلف التخصصات القانونية</p>
+</div>
+<div class="bg-secondary-container p-8 rounded-xl text-on-secondary-container shadow-xl flex-1">
+<h3 class="font-bold mb-2">نسبة التوظيف</h3>
+<div class="text-4xl font-black">85%</div>
+<p class="text-label-sm mt-2">من الخريجين يلتحقون بسوق العمل خلال 6 أشهر</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Departments Section -->
+<section class="py-20 bg-surface-container-lowest" id="departments">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="text-display-lg-mobile md:text-display-lg font-display-lg text-primary mb-4">الأقسام العلمية</h2>
+<div class="h-1.5 w-24 bg-secondary mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Public Law -->
+<div class="academic-card bg-white rounded-xl overflow-hidden flex flex-col border-t-4 border-primary">
+<div class="p-8">
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-3xl">account_balance</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-primary mb-4">قسم القانون العام</h3>
+<p class="text-body-md text-on-surface-variant mb-6">يختص بدراسة القواعد التي تنظم الدولة وعلاقتها بالأفراد، ويشمل القانون الدستوري، الإداري، والجنائي.</p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-center gap-2 text-label-sm text-outline"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> القانون الدولي العام</li>
+<li class="flex items-center gap-2 text-label-sm text-outline"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> المالية العامة والضرائب</li>
+<li class="flex items-center gap-2 text-label-sm text-outline"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> حقوق الإنسان</li>
+</ul>
+<button class="mt-auto text-primary font-bold flex items-center gap-2 hover:gap-4 transition-all">التفاصيل <span class="material-symbols-outlined">arrow_back</span></button>
+</div>
+</div>
+<!-- Private Law -->
+<div class="academic-card bg-white rounded-xl overflow-hidden flex flex-col border-t-4 border-secondary">
+<div class="p-8">
+<div class="w-16 h-16 bg-secondary-fixed rounded-full flex items-center justify-center text-secondary mb-6">
+<span class="material-symbols-outlined text-3xl">handshake</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-primary mb-4">قسم القانون الخاص</h3>
+<p class="text-body-md text-on-surface-variant mb-6">يركز على الروابط القانونية بين الأفراد، ويشمل القانون المدني، التجاري، وقوانين الأحوال الشخصية.</p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-center gap-2 text-label-sm text-outline"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> القانون التجاري والشركات</li>
+<li class="flex items-center gap-2 text-label-sm text-outline"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> الملكية الفكرية</li>
+<li class="flex items-center gap-2 text-label-sm text-outline"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> القانون البحري والجوي</li>
+</ul>
+<button class="mt-auto text-primary font-bold flex items-center gap-2 hover:gap-4 transition-all">التفاصيل <span class="material-symbols-outlined">arrow_back</span></button>
+</div>
+</div>
+<!-- Criminal Science -->
+<div class="academic-card bg-white rounded-xl overflow-hidden flex flex-col border-t-4 border-primary">
+<div class="p-8">
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-3xl">policy</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-primary mb-4">قسم العلوم الجنائية</h3>
+<p class="text-body-md text-on-surface-variant mb-6">دراسة الجريمة من منظور قانوني وعلمي، متضمناً قانون العقوبات، الإجراءات الجنائية، وعلم الإجرام.</p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-center gap-2 text-label-sm text-outline"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> الطب الشرعي</li>
+<li class="flex items-center gap-2 text-label-sm text-outline"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> السياسة الجنائية</li>
+<li class="flex items-center gap-2 text-label-sm text-outline"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> مكافحة الجريمة المنظمة</li>
+</ul>
+<button class="mt-auto text-primary font-bold flex items-center gap-2 hover:gap-4 transition-all">التفاصيل <span class="material-symbols-outlined">arrow_back</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Faculty Members -->
+<section class="py-20 px-margin-desktop max-w-container-max mx-auto" id="faculty">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-headline-md font-headline-md text-primary mb-2">النخبة الأكاديمية</h2>
+<p class="text-body-md text-on-surface-variant">يضم كادرنا التدريسي نخبة من القضاة والفقهاء الممارسين</p>
+</div>
+<button class="bg-surface-container-high px-6 py-2 rounded-lg font-bold text-primary hover:bg-primary hover:text-on-primary transition-colors">عرض الكل</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Member 1 -->
+<div class="group relative overflow-hidden rounded-xl bg-white academic-card">
+<div class="aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A professional portrait of a senior law professor, an elderly man with a distinguished gray beard wearing a sharp dark navy suit and gold tie. He is standing in front of a blurred bookshelf background. The lighting is soft and flattering, emphasizing authority and wisdom. High-end editorial photography style." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div class="p-6">
+<h4 class="font-bold text-primary text-body-lg">د. عمر المختار</h4>
+<p class="text-label-sm text-outline">عميد الكلية - أستاذ القانون العام</p>
+</div>
+</div>
+<!-- Member 2 -->
+<div class="group relative overflow-hidden rounded-xl bg-white academic-card">
+<div class="aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A professional portrait of a female law professor in her 40s, wearing a professional business blazer and glasses, looking confident and approachable. She is in a modern office setting with warm wood accents. Professional lighting, clean composition, academic and corporate aesthetic." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div class="p-6">
+<h4 class="font-bold text-primary text-body-lg">د. مريم العبيدي</h4>
+<p class="text-label-sm text-outline">رئيس قسم القانون الخاص</p>
+</div>
+</div>
+<!-- Member 3 -->
+<div class="group relative overflow-hidden rounded-xl bg-white academic-card">
+<div class="aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A middle-aged male law professor with a friendly expression, wearing a traditional academic gown over a suit. He is standing in a brightly lit hallway of a modern university building. The image reflects academic excellence and accessibility. High-quality portrait photography." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div class="p-6">
+<h4 class="font-bold text-primary text-body-lg">أ.د. صالح الفيتوري</h4>
+<p class="text-label-sm text-outline">أستاذ العلوم الجنائية</p>
+</div>
+</div>
+<!-- Member 4 -->
+<div class="group relative overflow-hidden rounded-xl bg-white academic-card">
+<div class="aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A young, sharp male legal scholar in a tailored suit, holding a law book. He has a determined and professional look. Background is a modern glass-walled university library. The lighting is crisp and cool-toned, aligning with the brand's blue palette. Commercial-grade photography." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div class="p-6">
+<h4 class="font-bold text-primary text-body-lg">د. أحمد بن علي</h4>
+<p class="text-label-sm text-outline">أستاذ مساعد - القانون الدولي</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Facilities (Modern Layout) -->
+<section class="py-20 bg-primary overflow-hidden" id="facilities">
+<div class="px-margin-desktop max-w-container-max mx-auto text-on-primary">
+<div class="mb-16">
+<h2 class="text-display-lg font-display-lg mb-4">مرافقنا التعليمية</h2>
+<p class="text-body-lg opacity-80 max-w-2xl">بيئة تعليمية تفاعلية تحاكي الواقع العملي لتمكين الطالب من صقل مهاراته قبل التخرج.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-8">
+<!-- Facility Item -->
+<div class="flex gap-6 items-start">
+<div class="bg-secondary-fixed w-16 h-16 rounded-2xl flex-shrink-0 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">gavel</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md mb-2">المحكمة الصورية (Mock Courtroom)</h3>
+<p class="text-body-md opacity-70">قاعة محاكاة مجهزة بكافة تفاصيل المحاكم الحقيقية، حيث يتدرب الطلاب على المرافعات وإجراءات التقاضي تحت إشراف قضاة ممارسين.</p>
+</div>
+</div>
+<!-- Facility Item -->
+<div class="flex gap-6 items-start">
+<div class="bg-primary-fixed w-16 h-16 rounded-2xl flex-shrink-0 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md mb-2">مركز البحوث القانونية</h3>
+<p class="text-body-md opacity-70">بيئة هادئة مزودة بأحدث قواعد البيانات القانونية الرقمية والورقية، تتيح للطلاب والباحثين الوصول إلى آلاف الدوريات والمراجع.</p>
+</div>
+</div>
+<!-- Facility Item -->
+<div class="flex gap-6 items-start">
+<div class="bg-secondary-fixed w-16 h-16 rounded-2xl flex-shrink-0 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">language</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md mb-2">مختبر القانون الرقمي</h3>
+<p class="text-body-md opacity-70">مختبر تقني متطور يركز على دراسة الجرائم الإلكترونية والتشريعات الرقمية الحديثة والذكاء الاصطناعي في القانون.</p>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="rounded-3xl overflow-hidden shadow-2xl rotate-3 scale-105">
+<img class="w-full h-[500px] object-cover" data-alt="A detailed shot of a modern, professional mock courtroom within a university. It features a judge's bench made of dark polished wood, a witness stand, and counselor tables. The university logo is visible on the wall behind the bench. The lighting is cinematic and high-contrast, creating a realistic legal atmosphere. High-end architectural interior photography." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div class="absolute -bottom-10 -left-10 bg-secondary p-8 rounded-2xl shadow-xl max-w-xs -rotate-3">
+<p class="text-on-secondary font-bold text-headline-md italic">"هنا نصنع المستقبل القانوني لليبيا."</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 px-margin-desktop">
+<div class="max-w-4xl mx-auto bg-surface-container-high rounded-[40px] p-12 text-center border border-outline-variant shadow-lg">
+<h2 class="text-display-lg font-display-lg text-primary mb-6">هل أنت جاهز للبدء؟</h2>
+<p class="text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">باب القبول مفتوح الآن للفصل الدراسي القادم. انضم إلى كلية القانون بجامعة الحاضرة وابدأ مسيرتك المهنية نحو التميز.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-xl font-bold text-headline-md hover:scale-105 transition-transform active:scale-95 shadow-lg">قدم الآن</button>
+<button class="bg-white text-primary border-2 border-primary px-10 py-4 rounded-xl font-bold text-headline-md hover:bg-primary-fixed transition-colors">تحميل الدليل الدراسي</button>
+</div>
+</div>
+</section>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-12 px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter bg-primary border-t-4 border-secondary text-on-primary">
+<div class="flex flex-col gap-2">
+<span class="font-headline-md text-headline-md text-secondary-fixed">جامعة الحاضرة</span>
+<p class="font-label-sm text-label-sm opacity-70">فرع بنغازي - حي الحدائق</p>
+</div>
+<div class="flex gap-8">
+<a class="font-label-sm text-label-sm text-primary-fixed hover:text-secondary-fixed-dim hover:underline transition-all" href="#">سياسة الخصوصية</a>
+<a class="font-label-sm text-label-sm text-primary-fixed hover:text-secondary-fixed-dim hover:underline transition-all" href="#">اتصل بنا</a>
+<a class="font-label-sm text-label-sm text-primary-fixed hover:text-secondary-fixed-dim hover:underline transition-all" href="#">خريطة الموقع</a>
+<a class="font-label-sm text-label-sm text-primary-fixed hover:text-secondary-fixed-dim hover:underline transition-all" href="#">التوظيف</a>
+</div>
+<p class="font-label-sm text-label-sm text-on-primary/60">
+                © 2024 جامعة الحاضرة - فرع بنغازي. جميع الحقوق محفوظة.
+            </p>
+</footer>
+</main>
+<!-- FAB for quick contact -->
+<div class="fixed bottom-8 left-8 z-50">
+<button class="w-16 h-16 bg-secondary text-on-secondary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-90 transition-all">
+<span class="material-symbols-outlined text-3xl">chat</span>
+</button>
+</div>
+<script>
+        // Simple scroll reveal for sidebar links
+        window.addEventListener('scroll', () => {
+            const sections = ['about', 'departments', 'faculty', 'facilities'];
+            const navLinks = document.querySelectorAll('aside a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const sectionTop = element.offsetTop;
+                    if (pageYOffset >= sectionTop - 150) {
+                        current = section;
+                    }
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                link.classList.add('text-on-surface-variant');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                    link.classList.remove('text-on-surface-variant');
+                }
+            });
+        });
+    </script>
+</body></html>

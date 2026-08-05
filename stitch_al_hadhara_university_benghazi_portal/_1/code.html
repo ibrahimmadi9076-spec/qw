@@ -1,0 +1,486 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>عن الجامعة | جامعة الحاضرة - فرع بنغازي</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#1a365d",
+                    "on-tertiary-container": "#9c9fa1",
+                    "surface-container-highest": "#d5e3fd",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#e6eeff",
+                    "secondary-fixed-dim": "#e9c349",
+                    "primary-fixed": "#d6e3ff",
+                    "surface-variant": "#d5e3fd",
+                    "primary": "#002045",
+                    "on-background": "#0d1c2f",
+                    "tertiary": "#1d2123",
+                    "primary-fixed-dim": "#adc7f7",
+                    "surface-container-low": "#eff4ff",
+                    "secondary": "#735c00",
+                    "inverse-primary": "#adc7f7",
+                    "on-primary-container": "#86a0cd",
+                    "inverse-surface": "#233144",
+                    "surface-dim": "#ccdbf4",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#745c00",
+                    "secondary-fixed": "#ffe088",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#001b3c",
+                    "surface": "#f8f9ff",
+                    "secondary-container": "#fed65b",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#455f88",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "outline-variant": "#c4c6cf",
+                    "on-secondary-fixed-variant": "#574500",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#333638",
+                    "on-tertiary-fixed": "#191c1e",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#43474e",
+                    "surface-container-high": "#dde9ff",
+                    "on-secondary-fixed": "#241a00",
+                    "tertiary-fixed": "#e0e3e5",
+                    "surface-bright": "#f8f9ff",
+                    "on-surface": "#0d1c2f",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "inverse-on-surface": "#ebf1ff",
+                    "background": "#f8f9ff",
+                    "outline": "#74777f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "container-max": "1280px",
+                    "base-unit": "8px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Cairo"],
+                    "label-sm": ["Cairo"],
+                    "headline-md": ["Cairo"],
+                    "body-md": ["Cairo"],
+                    "display-lg": ["Cairo"],
+                    "body-lg": ["Cairo"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-sm": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f8f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .hero-gradient { background: linear-gradient(to bottom, rgba(0, 32, 69, 0.8), rgba(0, 32, 69, 0.4)); }
+        .card-hover:hover { transform: translateY(-8px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        /* Dark Mode overrides */
+        .dark body, .dark main {
+            background-color: #0b0f19 !important;
+            color: #f8fafc !important;
+        }
+        .dark header, .dark nav {
+            background-color: rgba(11, 15, 25, 0.9) !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark .bg-white, .dark .bg-surface-container-lowest, .dark .bg-surface, .dark .bg-surface-bright {
+            background-color: #121826 !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark .text-primary, .dark h1, .dark h2, .dark h3, .dark h4 {
+            color: #adc7f7 !important;
+        }
+        .dark .text-on-surface-variant {
+            color: #94a3b8 !important;
+        }
+        .dark input, .dark select, .dark textarea {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        .dark .bg-surface-container-low, .dark .bg-surface-container, .dark .bg-surface-container-high, .dark .bg-surface-container-highest {
+            background-color: #1e293b !important;
+            color: #f8fafc !important;
+        }
+        .dark .text-secondary {
+            color: #ffe088 !important;
+        }
+        .dark .border-secondary {
+            border-color: #ffe088 !important;
+        }
+        .dark .bg-secondary {
+            background-color: #735c00 !important;
+            color: #ffffff !important;
+        }
+        .dark .bg-primary {
+            background-color: #0b0f19 !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+    </style>
+</head>
+<body class="text-on-background">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm h-20">
+<nav class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-full">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary cursor-pointer active:scale-95 transition-transform duration-200">
+                جامعة الحاضرة
+            </div>
+<div class="hidden md:flex gap-8 items-center font-body-lg text-body-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="../al_hadhara_university_website/code.html">الرئيسية</a>
+<a class="text-secondary border-b-2 border-secondary font-bold pb-1 transition-colors cursor-pointer" href="code.html">عن الجامعة</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="../_5/code.html">الكليات</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="../_11/code.html">القبول</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-primary font-bold cursor-pointer hover:scale-105 transition-transform mr-2">Ar/En</span>
+<button onclick="toggleTheme()" class="flex items-center justify-center p-2 rounded-full border border-primary hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined theme-toggle-icon text-primary">dark_mode</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[614px] flex items-center overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 hover:scale-110" data-alt="A majestic wide-angle architectural shot of Al-Hadhara University's Benghazi campus during the golden hour. The building features modern Islamic architectural influences with clean white stone and large glass panels. The lighting is warm and cinematic, emphasizing the prestigious academic atmosphere with deep blue shadows and golden highlights reflecting the institution's brand identity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB8eHZgSbWEelngoBwa2F8R9JZsbypoQj0OW1bwNvc7Oh9IAl6yPYKgSGmVASBCspUEYya5WUX1FQldDNdQcJq0LrqtkzgSG6WZW9JUmZ6jPzuY5R7OKewJ4vcTqpUY1P3RQkjPLImT9S1lmFTyuN1MnlLpiWS75U3LaYDuoujNaOb1wVh2TZOoI725BNfx6mfo24xWMaNkAfWvlCqye4deCPB4RXu-X9Su2hC334z-RiQIIcJrdcIPBg')">
+</div>
+<div class="absolute inset-0 hero-gradient"></div>
+<div class="relative max-w-container-max mx-auto px-margin-desktop w-full text-white">
+<h1 class="font-display-lg text-display-lg mb-4">عن الجامعة</h1>
+<p class="font-body-lg text-body-lg max-w-2xl text-surface-variant">
+                    صرح أكاديمي متميز في قلب مدينة بنغازي، يجمع بين الأصالة والحداثة لبناء جيل مسلح بالعلم والقيم، والمساهمة الفعالة في نهضة المجتمع الليبي.
+                </p>
+</div>
+</section>
+<!-- Vision, Mission, Objectives (Bento Grid Style) -->
+<section class="py-24 max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Vision -->
+<div class="md:col-span-4 bg-white p-10 rounded-xl border border-outline-variant/30 shadow-sm card-hover relative overflow-hidden group transition-all duration-700 opacity-0 opacity-100">
+<div class="absolute top-0 right-0 w-2 h-full bg-secondary"></div>
+<span class="material-symbols-outlined text-secondary text-5xl mb-6 block" data-weight="fill">visibility</span>
+<h2 class="font-headline-md text-headline-md text-primary mb-4">رؤيتنا</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        أن نكون رائدين في تقديم تعليم جامعي متميز يحقق المعايير العالمية ويساهم في إنتاج المعرفة التي تخدم المجتمع محلياً وإقليمياً.
+                    </p>
+</div>
+<!-- Mission -->
+<div class="md:col-span-8 bg-primary text-white p-10 rounded-xl shadow-sm card-hover relative overflow-hidden transition-all duration-700 opacity-0 opacity-100">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-secondary-fixed text-5xl mb-6 block">rocket_launch</span>
+<h2 class="font-headline-md text-headline-md text-secondary-fixed mb-4">رسالتنا</h2>
+<p class="font-body-lg text-body-lg opacity-90 leading-loose">
+                            الالتزام بتوفير بيئة تعليمية وبحثية محفزة تدعم الابتكار والتحصيل العلمي، وإعداد خريجين مؤهلين علمياً ومهنياً وأخلاقياً للمساهمة في التنمية المستدامة، من خلال برامج أكاديمية متطورة وشراكات استراتيجية فاعلة.
+                        </p>
+</div>
+</div>
+<!-- Objectives -->
+<div class="md:col-span-12 bg-surface-container-low p-10 rounded-xl border border-outline-variant/30 flex flex-col md:flex-row gap-10 items-center transition-all duration-700 opacity-0 opacity-100">
+<div class="md:w-1/3">
+<h2 class="font-headline-md text-headline-md text-primary mb-2">أهدافنا الاستراتيجية</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">محاور عملنا لضمان الجودة الأكاديمية والنمو المؤسسي.</p>
+</div>
+<div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">تطوير البرامج الأكاديمية بما يتواكب مع سوق العمل.</span>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">تعزيز البحث العلمي والابتكار بين الطلاب وأعضاء هيئة التدريس.</span>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">بناء جسور التواصل مع المؤسسات التعليمية العالمية.</span>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">تحقيق التميز في الخدمات الطلابية والمجتمعية.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- History Section (Alternating Layout) -->
+<section class="py-24 bg-white">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-col lg:flex-row items-center gap-20 transition-all duration-700 opacity-0 opacity-100">
+<div class="lg:w-1/2 relative">
+<div class="absolute -top-4 -right-4 w-24 h-24 border-t-4 border-r-4 border-secondary"></div>
+<div class="absolute -bottom-4 -left-4 w-24 h-24 border-b-4 border-left-4 border-primary"></div>
+<img class="rounded-lg shadow-xl w-full object-cover h-[500px]" data-alt="A vintage-toned photograph collage representing the history of education in Benghazi, blending black and white historical campus images with modern architectural renderings of Al-Hadhara University. The aesthetic is nostalgic yet progressive, with deep blue overlays and a clear sense of heritage and growth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLVnjj1AfZq-VJPTaPNUvanQYbngGfZl1tp1Sq3VhccugeJawYC5L6DuQpfOA93lnCUocF6Y1zCjXNvghY1NAzi852DLwkbJ1SbTpMumPwDtJzuzlM6jPMrjPRvp0CKs95eC1pjOH4C1AXBHy1wtMQ1sJxguAzESLAiEOREBJUZzsIzDSu1qe0ddE6CxriEuEigaKD883teMVGlU5ppQxv1YJhKbuOAQL2uBK7RGEDRKk7upqD3RRrag">
+</div>
+<div class="lg:w-1/2">
+<div class="inline-block px-4 py-1 bg-surface-container-high text-primary font-bold rounded-full mb-6">تاريخنا الممتد</div>
+<h2 class="font-display-lg text-display-lg text-primary mb-8">تطور الجامعة في بنغازي</h2>
+<div class="space-y-8 border-r-2 border-outline-variant pr-8 relative">
+<div class="relative">
+<div class="absolute -right-[41px] top-2 w-4 h-4 bg-secondary rounded-full"></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">التأسيس</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">تأسست جامعة الحاضرة برؤية طموحة لتكون منارة للعلم في بنغازي، حيث بدأت بعدد محدود من الكليات المتخصصة التي تلب احتياجات المدينة المتنامية.</p>
+</div>
+<div class="relative">
+<div class="absolute -right-[41px] top-2 w-4 h-4 bg-primary rounded-full"></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">التوسع الأكاديمي</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">شهدت السنوات اللاحقة افتتاح كليات الهندسة، والطب، وإدارة الأعمال، مع تجهيز معامل ومختبرات بأحدث التقنيات العالمية لضمان التطبيق العملي.</p>
+</div>
+<div class="relative">
+<div class="absolute -right-[41px] top-2 w-4 h-4 bg-secondary rounded-full"></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">العصر الحديث</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">اليوم، تفخر الجامعة بكونها مركزاً للابتكار الرقمي، حيث تتبنى أحدث أساليب التعليم الهجين والتحول الرقمي الشامل في كافة خدماتها.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- President's Message -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="bg-primary text-white rounded-3xl overflow-hidden flex flex-col md:flex-row shadow-2xl transition-all duration-700 opacity-0 opacity-100">
+<div class="md:w-2/5 relative">
+<img class="h-full w-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="A professional portrait of a distinguished university president in a dark academic suit, seated in a high-end office filled with leather-bound books and university insignia. The lighting is soft and authoritative, reflecting the university's prestige. The overall mood is one of wisdom, leadership, and stability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaA_NiJbFRkIbJpIlrqaAdOxXaqS0PRklW2fPGiazG3Qty1rXCSOndHRPOz6ajn5wxLPhpsVAspkk7iL99GA8g6wUXlLQd--q279FCYU9dtHiOh_Vg4kX0B-rBnPLpjJlH6hOeHgD7RiabqLKfMoPlHf4wJtri1_UmVFN7Yk4c3sjduV_CI5DnGrghupg1hBBBF7IU0VqaRZWxGRh8nSBd3SJyusjY-wIGAHsDXafj9I72eMPLCTHpYA">
+</div>
+<div class="md:w-3/5 p-12 md:p-20 relative flex flex-col justify-center">
+<span class="material-symbols-outlined text-6xl text-secondary-container opacity-30 absolute top-10 right-10">format_quote</span>
+<h2 class="font-headline-md text-headline-md text-secondary-fixed mb-8">كلمة رئيس الجامعة</h2>
+<p class="font-body-lg text-body-lg italic opacity-90 leading-relaxed mb-8">
+                            "في جامعة الحاضرة، نؤمن بأن التعليم ليس مجرد نقل للمعلومات، بل هو تشكيل للعقول وصقل للمواهب. نحن ملتزمون بتوفير أفضل بيئة ممكنة لطلابنا ليس فقط للتعلم، بل للابتكار والتميز والمساهمة في بناء ليبيا الجديدة. بنغازي كانت دائماً مدينة العلم والثقافة، ونحن هنا لنواصل هذا الإرث العظيم."
+                        </p>
+<div>
+<p class="font-bold text-xl mb-1">د. اسم رئيس الجامعة</p>
+<p class="text-secondary-fixed opacity-80">رئيس جامعة الحاضرة - فرع بنغازي</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Core Values -->
+<section class="py-24">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<h2 class="font-display-lg text-display-lg text-primary mb-16">قيمنا الجوهرية</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 transition-all duration-700 opacity-0 opacity-100">
+<!-- Value 1 -->
+<div class="p-8 bg-white border-t-4 border-secondary shadow-sm hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">stars</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">التميز</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">السعي الدؤوب نحو أعلى مستويات الجودة في الأداء الأكاديمي والإداري.</p>
+</div>
+<!-- Value 2 -->
+<div class="p-8 bg-white border-t-4 border-primary shadow-sm hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">lightbulb</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">الابتكار</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">تشجيع الأفكار الإبداعية والحلول غير التقليدية في كافة المجالات.</p>
+</div>
+<!-- Value 3 -->
+<div class="p-8 bg-white border-t-4 border-secondary shadow-sm hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">gavel</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">النزاهة</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">الالتزام بالصدق والأمانة والشفافية في جميع التعاملات الأكاديمية والمهنية.</p>
+</div>
+<!-- Value 4 -->
+<div class="p-8 bg-white border-t-4 border-primary shadow-sm hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">groups</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">العمل الجماعي</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">تعزيز روح التعاون بين الطلاب والأساتذة لتحقيق الأهداف المشتركة.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Academic Accreditations -->
+<section class="py-24 bg-surface-container">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<h2 class="font-headline-md text-headline-md text-primary mb-12">الاعتمادات والشراكات الأكاديمية</h2>
+<div class="flex flex-wrap justify-center items-center gap-12 opacity-70 grayscale hover:grayscale-0 transition-all duration-700 opacity-0 opacity-100">
+<img class="h-20 w-auto" data-alt="A professional logo of a global academic accreditation body, stylized with clean minimalist lines in a deep blue and gold palette to match the university's corporate identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmLmQ1c0w6Z5S-fWi170zGfSkImucc6hPYQS6xVvCU6GlwmpUmfxK0NkNIWT6o5FFvFxqjy4P-qCfZEkz-tYwVso__yVFRnxO_e1Y6vEBe1e0Wss1yWdV-idHFC-KXFNGXcll9bN-yhGbZqC3enN6PMClWwFoPLkS1o65xFE6FXU8h1BpKaOmSVMOrIWZCE02hx3t80lLRA4McjwUfxAv2lU748xxlZrmtOwaBMnJeb6qKC00BdslpIw">
+<img class="h-20 w-auto" data-alt="Official seal of a regional ministry of higher education with intricate patterns and authoritative typography, rendered in professional light-mode colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcRLo9EjUwCMCu0mDCCoD6lwhe_CQDtGVI6Dby2U1Rrg1Eiz8kuceIht-INZypyKv0CTCLYVMGD8W2h0kEGzSjAZFa0Z2CYW-yVJhVzNH2NKSvkrkXmtRidC4ozFfXV917G793hwyo1unps2mKHaEGuYZQ4tb6kZkYlALa4p_ESMQRqtWOxaFNitgW9H9azQxGkF8nBkY3a0Kgj9dQ7zKeGa1RHiuHEvENWFDH0Qx7ew1KcFG7tM58gA">
+<img class="h-20 w-auto" data-alt="Logo of an international engineering accreditation commission featuring technical geometric shapes and a professional corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgTxxd4ySByBGBnvNYbESfMmV-5KVRLEyiUPQAOG2xyN_Znj6uqZQhFSv2wv509f2uU3vw6VpDZ4eQ1ygtT-NZAiSR9RathfHcm5tXi-iz-F4hx_lAtZXrV_IZCyJ_LbG0LAvej2rCTImw1PXu7MQlFhad7R2418ETWaJ_yX8_8pV8EIfhI4VLeDjyrBiFIO1kWdP-fwsdYHJRfaQH_uZ_LGH3PkM9V9NuFlsg0iB-O6HEVgxiCuJnEA">
+<img class="h-20 w-auto" data-alt="Branding of a globally recognized educational partnership, emphasizing innovation and global standards with modern sans-serif fonts." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLn4o1hTrHOmwJwfBYKGqODmUBDUj4LeCHB-afKZMN9oQvi3ktGj-g6TpihNCaVp7OHsXb55M545UPIA9fQIX1V9WCltrQU8bznZoS-3XP4t8Iu_NCMSw3NcaEXoxJDwG7tTygKnB6GVaRqO9X8UsFKG91nbX61f6dSabZdJAk3_nwvFAvFImEhOq10CQF9psDjsUXdUQflm2_xlYU3I4FBcKHp4VUPaDgYhcjqmXiWC41JZVvwtU82A">
+<img class="h-20 w-auto" data-alt="Symbol of a quality assurance agency for higher education, featuring an emblem of excellence and reliability in institutional standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALj6zvDLvqdbWOhLKDfh8EmQaOw7qY_PUWXP5iOz6Mupr9X4j6-chAEN44lr_vh98T1_mU25S2lWP_Hp_0x2JdrYbBa9f_KrPf_GTET17iW-M9NuH0f9p0ckULxrtrh4LbdK7OHz-kkA5rVS4gygDCvGIv4Q9MfA2duD-EXKHNFWm71HAhhWHQRZ7Gs-taFfn9MmFFITR3fJs1mWNhd9Vn7CmcorZalxiEphQSrfQLIwWpbUwFePjDHg">
+</div>
+</div>
+</section><section class="py-24 bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16 transition-all duration-700 opacity-0 opacity-100">
+<h2 class="font-display-lg text-display-lg text-primary mb-4">الأنشطة الطلابية</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">نؤمن بأن بناء الشخصية يتجاوز القاعات الدراسية</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 transition-all duration-700 opacity-0 opacity-100">
+<!-- Cultural Activities -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant/30 shadow-sm card-hover group">
+<div class="w-16 h-16 bg-primary/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:text-white transition-colors">theater_comedy</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">الأنشطة الثقافية</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">ندوات، أمسيات شعرية، وفنون تشكيلية تثري الذائقة الفنية.</p>
+</div>
+<!-- Sports Activities -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant/30 shadow-sm card-hover group">
+<div class="w-16 h-16 bg-secondary/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-secondary text-4xl group-hover:text-white transition-colors">sports_soccer</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">الأنشطة الرياضية</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">كرة القدم، كرة السلة، وبطولات جامعية تعزز الروح الرياضية.</p>
+</div>
+<!-- Scientific Clubs -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant/30 shadow-sm card-hover group">
+<div class="w-16 h-16 bg-primary/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:text-white transition-colors">biotech</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">الأندية العلمية</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">الابتكار، البرمجة، والبحث العلمي في بيئة محفزة للإبداع.</p>
+</div>
+<!-- Community Service -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant/30 shadow-sm card-hover group">
+<div class="w-16 h-16 bg-secondary/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-secondary text-4xl group-hover:text-white transition-colors">volunteer_activism</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">الخدمة المجتمعية</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">مبادرات تطوعية وأثر اجتماعي يساهم في بناء المجتمع.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-20 bg-primary dark:bg-tertiary-container border-t-4 border-secondary-container">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto px-margin-desktop py-16 text-on-primary dark:text-on-tertiary-fixed">
+<div class="space-y-6">
+<div class="text-headline-md font-headline-md text-secondary-fixed">جامعة الحاضرة</div>
+<p class="font-body-md text-body-md text-primary-fixed-dim">
+                    منارة العلم والمعرفة في مدينة بنغازي، نلتزم بتقديم تعليم عالي الجودة يواكب التطورات العالمية.
+                </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed">face_nod</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed">language</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed">mail</span>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-lg border-b border-secondary/30 pb-2">روابط سريعة</h4>
+<ul class="font-body-md text-body-md space-y-2">
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer hover:translate-x-1 transition-transform" href="code.html">عن الجامعة</a></li>
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer hover:translate-x-1 transition-transform" href="../_5/code.html">الكليات والتخصصات</a></li>
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer hover:translate-x-1 transition-transform" href="../_11/code.html">القبول والتسجيل</a></li>
+<li class=""><a class="text-secondary-fixed hover:text-on-primary font-bold transition-colors cursor-pointer hover:translate-x-1 transition-transform" href="../al_hadhara_university_website/admin.html">بوابة الإدارة (لوحة التحكم)</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-lg border-b border-secondary/30 pb-2">معلومات التواصل</h4>
+<ul class="font-body-md text-body-md space-y-2 text-primary-fixed-dim">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-fixed text-sm">location_on</span> بنغازي - منطقة فينيسيا</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-fixed text-sm">call</span> +218 91 000 0000</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-fixed text-sm">mail</span> info@alhadhara.edu.ly</li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-lg border-b border-secondary/30 pb-2">سياسات الموقع</h4>
+<ul class="font-body-md text-body-md space-y-2">
+<li class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer hover:translate-x-1 transition-transform">الرؤية والرسالة</li>
+<li class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer hover:translate-x-1 transition-transform">خارطة الموقع</li>
+<li class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer hover:translate-x-1 transition-transform">سياسة الخصوصية</li>
+<li class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer hover:translate-x-1 transition-transform">التحقق من الشهادات</li>
+</ul>
+</div>
+</div>
+<div class="bg-black/20 py-6 text-center text-primary-fixed-dim font-body-md text-body-md">
+            © 2024 جامعة الحاضرة - فرع بنغازي. جميع الحقوق محفوظة.
+        </div>
+</footer>
+<script>
+        // Scroll interaction for TopNavBar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('header');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.classList.add('bg-surface/95');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.remove('bg-surface/95');
+            }
+        });
+
+        // Simple animation for items appearing on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+
+        // Dark Mode Logic
+        function initTheme() {
+            const theme = localStorage.getItem('theme') || 'light';
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                updateThemeToggleIcons(true);
+            } else {
+                document.documentElement.classList.remove('dark');
+                updateThemeToggleIcons(false);
+            }
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateThemeToggleIcons(false);
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeToggleIcons(true);
+            }
+        }
+
+        function updateThemeToggleIcons(isDark) {
+            const icons = document.querySelectorAll('.theme-toggle-icon');
+            icons.forEach(icon => {
+                icon.innerText = isDark ? 'light_mode' : 'dark_mode';
+            });
+        }
+        
+        // Load preferences
+        window.addEventListener('DOMContentLoaded', initTheme);
+    </script>
+
+
+</body></html>

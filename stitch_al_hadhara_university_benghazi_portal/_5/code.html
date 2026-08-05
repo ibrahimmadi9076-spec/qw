@@ -1,0 +1,653 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>جامعة الحاضرة - الكليات والتخصصات</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#d5e3fd",
+                    "primary": "#002045",
+                    "primary-fixed": "#d6e3ff",
+                    "on-tertiary-container": "#9c9fa1",
+                    "primary-container": "#1a365d",
+                    "secondary-fixed-dim": "#e9c349",
+                    "surface-container": "#e6eeff",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#d5e3fd",
+                    "on-primary-container": "#86a0cd",
+                    "inverse-surface": "#233144",
+                    "surface-container-low": "#eff4ff",
+                    "inverse-primary": "#adc7f7",
+                    "secondary": "#735c00",
+                    "primary-fixed-dim": "#adc7f7",
+                    "on-secondary-container": "#745c00",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#ccdbf4",
+                    "tertiary": "#1d2123",
+                    "on-background": "#0d1c2f",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface-tint": "#455f88",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#fed65b",
+                    "surface": "#f8f9ff",
+                    "tertiary-container": "#333638",
+                    "on-tertiary-fixed": "#191c1e",
+                    "outline-variant": "#c4c6cf",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#574500",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#001b3c",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "secondary-fixed": "#ffe088",
+                    "on-surface": "#0d1c2f",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary-fixed": "#e0e3e5",
+                    "outline": "#74777f",
+                    "inverse-on-surface": "#ebf1ff",
+                    "background": "#f8f9ff",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#dde9ff",
+                    "on-surface-variant": "#43474e",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#241a00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "container-max": "1280px",
+                    "base-unit": "8px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Cairo"],
+                    "display-lg": ["Cairo"],
+                    "body-md": ["Cairo"],
+                    "headline-md": ["Cairo"],
+                    "label-sm": ["Cairo"],
+                    "display-lg-mobile": ["Cairo"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-sm": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f8f9ff; color: #0d1c2f; overflow-x: hidden; }
+        .glass-nav { background: rgba(248, 249, 255, 0.8); backdrop-filter: blur(10px); }
+        .faculty-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .faculty-card:hover { transform: translateY(-12px); }
+        .details-panel { display: none; opacity: 0; transform: scale(0.95); transition: opacity 0.3s ease, transform 0.3s ease; }
+        .details-panel.open { display: block; opacity: 1; transform: scale(1); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        /* Dark Mode overrides */
+        .dark body, .dark main {
+            background-color: #0b0f19 !important;
+            color: #f8fafc !important;
+        }
+        .dark header, .dark nav {
+            background-color: rgba(11, 15, 25, 0.9) !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark .bg-white, .dark .bg-surface-container-lowest, .dark .bg-surface, .dark .bg-surface-bright {
+            background-color: #121826 !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark .text-primary, .dark h1, .dark h2, .dark h3, .dark h4 {
+            color: #adc7f7 !important;
+        }
+        .dark .text-on-surface-variant {
+            color: #94a3b8 !important;
+        }
+        .dark input, .dark select, .dark textarea {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        .dark .bg-surface-container-low, .dark .bg-surface-container, .dark .bg-surface-container-high, .dark .bg-surface-container-highest {
+            background-color: #1e293b !important;
+            color: #f8fafc !important;
+        }
+        .dark .text-secondary {
+            color: #ffe088 !important;
+        }
+        .dark .border-secondary {
+            border-color: #ffe088 !important;
+        }
+        .dark .bg-secondary {
+            background-color: #735c00 !important;
+            color: #ffffff !important;
+        }
+        .dark .bg-primary {
+            background-color: #0b0f19 !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Header / TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md shadow-sm border-b border-outline-variant/30 h-20">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-full">
+<div class="flex items-center gap-8">
+<a class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary cursor-pointer active:scale-95" href="#">جامعة الحاضرة</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95" href="../al_hadhara_university_website/code.html">الرئيسية</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95" href="../_1/code.html">عن الجامعة</a>
+<a class="font-body-lg text-body-lg text-secondary border-b-2 border-secondary font-bold pb-1 cursor-pointer active:scale-95" href="code.html">الكليات</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95" href="../_11/code.html">القبول</a></nav>
+</div>
+<div class="flex items-center gap-4">
+
+<button class="font-body-lg text-body-lg text-primary px-4 py-1 border border-primary rounded-full hover:bg-primary hover:text-white transition-all">Ar/En</button>
+<button onclick="toggleTheme()" class="flex items-center justify-center p-2 rounded-full border border-primary hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined theme-toggle-icon">dark_mode</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-20">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-desktop mb-16 text-center">
+<h1 class="font-display-lg text-display-lg md:text-display-lg text-primary mb-4">الكليات والتخصصات الأكاديمية</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                اكتشف مستقبلك من خلال برامجنا التعليمية المتميزة التي تجمع بين الأصالة الأكاديمية والابتكار المهني في قلب بنغازي.
+            </p>
+</section>
+<!-- Bento Grid for Faculties -->
+<section class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter">
+<!-- Business Faculty - Large Card -->
+<div class="lg:col-span-8 group">
+<div class="faculty-card bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-xl h-full flex flex-col md:flex-row" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+<div class="md:w-1/2 h-64 md:h-auto overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transition-transform duration-700 group-hover:scale-110" data-alt="A professional group of diverse students in a modern business boardroom setting. They are engaged in a collaborative discussion around a large wooden table with laptops and documents. The lighting is bright and airy with high-key sunlight streaming through floor-to-ceiling windows, reflecting a prestigious and innovative academic atmosphere in deep blue and gold tones." style="background-image: url('https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg')"></div>
+</div>
+<div class="p-8 md:w-1/2 flex flex-col justify-between border-r-2 border-secondary">
+<div>
+<div class="flex items-center gap-2 text-secondary mb-3">
+<span class="material-symbols-outlined">business_center</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">كلية الاقتصاد</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">إدارة الأعمال والعلوم المالية</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                                    نهدف إلى إعداد قادة المستقبل في مجالات الإدارة والمحاسبة من خلال مناهج عالمية وتدريب عملي مكثف.
+                                </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="px-3 py-1 bg-surface-container rounded-full text-primary font-label-sm">إدارة أعمال</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-primary font-label-sm">محاسبة</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-primary font-label-sm">تمويل</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-primary font-label-sm">تسويق</span>
+</div>
+</div>
+<button class="w-fit flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all" onclick="toggleDetails('business')">
+                                التفاصيل والشروط <span class="material-symbols-outlined">arrow_left_alt</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Law Faculty - Medium Card -->
+<div class="lg:col-span-4 group">
+<div class="faculty-card bg-primary text-on-primary rounded-xl overflow-hidden shadow-sm hover:shadow-xl h-full flex flex-col border-t-2 border-secondary-container" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+<div class="p-8 flex-grow">
+<div class="flex items-center gap-2 text-secondary-fixed mb-4">
+<span class="material-symbols-outlined">gavel</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">كلية القانون</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">العلوم القانونية والشرعية</h3>
+<p class="font-body-md text-body-md text-primary-fixed-dim mb-6 leading-relaxed">
+                                تخريج كوادر قانونية ملمة بالقوانين المحلية والدولية، مع التركيز على مهارات المرافعة والبحث القانوني.
+                            </p>
+<ul class="space-y-3 font-body-md mb-6">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> القانون العام</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> القانون الخاص</li>
+</ul>
+</div>
+<button class="p-6 bg-primary-container hover:bg-secondary-container hover:text-on-secondary-container transition-colors text-right flex items-center justify-between" onclick="toggleDetails('law')">
+<span class="">استكشف الكلية</span>
+<span class="material-symbols-outlined">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- IT Faculty - Wide Card -->
+<div class="lg:col-span-7 group">
+<div class="faculty-card bg-surface-container-highest rounded-xl overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-xl h-full relative" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+<div class="absolute inset-0 z-0 opacity-10">
+
+</div>
+<div class="relative z-10 p-8 flex flex-col md:flex-row gap-8">
+<div class="md:w-3/5">
+<div class="flex items-center gap-2 text-primary mb-3">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">كلية التقنية</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">تكنولوجيا المعلومات والذكاء الاصطناعي</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                                    نواكب الثورة الرقمية ببرامج متطورة في البرمجة، الأمن السيبراني، ونظم المعلومات الإدارية.
+                                </p>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/20">
+<h4 class="font-bold text-primary text-sm mb-1">علوم الحاسوب</h4>
+<p class="text-xs text-on-surface-variant">برمجة وتطوير الأنظمة</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/20">
+<h4 class="font-bold text-primary text-sm mb-1">الأمن السيبراني</h4>
+<p class="text-xs text-on-surface-variant">حماية البيانات والشبكات</p>
+</div>
+</div>
+</div>
+<div class="md:w-2/5 rounded-xl overflow-hidden shadow-lg border border-white">
+<img class="w-full h-full object-cover" data-alt="A futuristic laboratory with rows of advanced computer monitors displaying complex code and artificial intelligence neural networks. The environment is sleek with cool blue neon lighting and glass partitions, emphasizing a cutting-edge technological atmosphere suitable for an IT faculty." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+</div>
+<div class="p-6 border-t border-outline-variant/20 flex justify-end">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-sm hover:scale-105 transition-transform" onclick="toggleDetails('it')">تصفح التخصصات</button>
+</div>
+</div>
+</div>
+<!-- Languages Faculty - Tall Card -->
+<div class="lg:col-span-5 group">
+<div class="faculty-card bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-xl h-full flex flex-col" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A serene and scholarly library interior featuring elegant dark wood shelves filled with diverse linguistic and literary texts. A central study area has classic green lamps and open dictionaries, with soft focused lighting creating an atmosphere of deep learning and cultural heritage in deep blue and warm gold accents." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+<div class="p-8 flex-grow">
+<div class="flex items-center gap-2 text-secondary mb-3">
+<span class="material-symbols-outlined">translate</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">كلية اللغات</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">اللغة الإنجليزية والترجمة</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                                نفتح لك آفاق التواصل العالمي من خلال إتقان اللغة الإنجليزية وفنون الترجمة التحريرية والفورية.
+                            </p>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">history_edu</span>
+</div>
+<div>
+<h4 class="font-bold text-primary">قسم اللغة الإنجليزية</h4>
+<p class="text-xs text-on-surface-variant">الأدب واللغويات</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">interpreter_mode</span>
+</div>
+<div>
+<h4 class="font-bold text-primary">قسم الترجمة</h4>
+<p class="text-xs text-on-surface-variant">الترجمة القانونية والفنية</p>
+</div>
+</div>
+</div>
+</div>
+<button class="m-8 border border-primary text-primary py-3 rounded-xl font-bold hover:bg-primary hover:text-white transition-all" onclick="toggleDetails('lang')">مستقبل الخريجين</button>
+</div>
+</div>
+</div>
+
+<!-- Engineering Faculty - Wide Card -->
+<div class="lg:col-span-12 group">
+<div class="faculty-card bg-surface-container rounded-xl overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-xl h-full flex flex-col md:flex-row" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+<div class="md:w-1/2 h-64 md:h-auto overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg')"></div>
+</div>
+<div class="p-8 md:w-1/2 flex flex-col justify-between border-r-2 border-primary">
+<div>
+<div class="flex items-center gap-2 text-primary mb-3">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">كلية الهندسة والتقنية</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">الهندسة المعمارية والمدنية والكهربائية</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+إعداد كوادر هندسية متميزة قادرة على ابتكار الحلول وتصميم البنى التحتية بمقاييس هندسية عالمية.
+</p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="px-3 py-1 bg-white dark:bg-surface-container rounded-full text-primary font-label-sm shadow-sm border border-outline-variant/30">هندسة مدنية</span>
+<span class="px-3 py-1 bg-white dark:bg-surface-container rounded-full text-primary font-label-sm shadow-sm border border-outline-variant/30">هندسة معمارية</span>
+<span class="px-3 py-1 bg-white dark:bg-surface-container rounded-full text-primary font-label-sm shadow-sm border border-outline-variant/30">هندسة كهربائية وإلكترونية</span>
+</div>
+</div>
+<button class="w-fit flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all" onclick="toggleDetails('engineering')">
+التفاصيل والشروط <span class="material-symbols-outlined">arrow_left_alt</span>
+</button>
+</div>
+</div>
+</div>
+
+</section>
+<!-- Detail Panels (Animated) -->
+<section class="max-w-container-max mx-auto px-margin-desktop mt-12 hidden" id="details-container">
+<!-- Business Details -->
+<div class="details-panel bg-white p-10 rounded-2xl border-2 border-secondary shadow-2xl" id="details-business">
+<div class="flex justify-between items-start mb-8">
+<h2 class="font-display-lg text-headline-md text-primary">تفاصيل كلية إدارة الأعمال</h2>
+<button class="p-2 hover:bg-surface-variant rounded-full" onclick="closeDetails()"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined">schedule</span>
+<h4 class="font-bold">مدة الدراسة</h4>
+</div>
+<p class="text-on-surface-variant">4 سنوات أكاديمية (8 فصول دراسية) بنظام الساعات المعتمدة.</p>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined">work</span>
+<h4 class="font-bold">فرص العمل</h4>
+</div>
+<ul class="text-on-surface-variant list-disc pr-5 space-y-1">
+<li class="">مدير مالي ومحاسبي في المؤسسات المصرفية</li>
+<li class="">خبير تسويق رقمي وإدارة علاقات عملاء</li>
+<li class="">محاسب قانوني ومستشار ضرائب</li>
+<li class="">محلل بيانات أعمال ومستشار إداري</li>
+</ul>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined">assignment</span>
+<h4 class="font-bold">شروط القبول</h4>
+</div>
+<p class="text-on-surface-variant">شهادة الثانوية العامة (القسم العلمي أو الأدبي) بنسبة لا تقل عن 65%، مع ضرورة اجتياز المقابلة الشخصية للكلية.</p>
+</div>
+</div>
+</div>
+
+<!-- IT Details -->
+<div class="details-panel bg-white p-10 rounded-2xl border-2 border-primary shadow-2xl" id="details-it">
+<div class="flex justify-between items-start mb-8">
+<h2 class="font-display-lg text-headline-md text-primary">تفاصيل كلية تكنولوجيا المعلومات</h2>
+<button class="p-2 hover:bg-surface-variant rounded-full" onclick="closeDetails()"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined">schedule</span>
+<h4 class="font-bold">مدة الدراسة</h4>
+</div>
+<p class="text-on-surface-variant">4 سنوات مع مشروع تخرج تطبيقي متكامل في السنة النهائية.</p>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined">work</span>
+<h4 class="font-bold">فرص العمل</h4>
+</div>
+<ul class="text-on-surface-variant list-disc pr-5 space-y-1">
+<li class="">مطور برمجيات متكامل (Full-Stack)</li>
+<li class="">أخصائي ومستشار أمن سيبراني</li>
+<li class="">مهندس بيانات وذكاء اصطناعي</li>
+<li class="">مدير نظم معلومات وقواعد بيانات</li>
+</ul>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined">assignment</span>
+<h4 class="font-bold">شروط القبول</h4>
+</div>
+<p class="text-on-surface-variant">شهادة الثانوية العامة القسم العلمي بنسبة لا تقل عن 70%، مع اجتياز اختبار تحديد المستوى التقني.</p>
+</div>
+</div>
+</div>
+
+<!-- Engineering Details -->
+<div class="details-panel bg-white p-10 rounded-2xl border-2 border-primary shadow-2xl" id="details-engineering">
+<div class="flex justify-between items-start mb-8">
+<h2 class="font-display-lg text-headline-md text-primary">تفاصيل كلية الهندسة والتقنية</h2>
+<button class="p-2 hover:bg-surface-variant rounded-full" onclick="closeDetails()"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined">schedule</span>
+<h4 class="font-bold">مدة الدراسة</h4>
+</div>
+<p class="text-on-surface-variant">5 سنوات أكاديمية (10 فصول دراسية) تشمل فصول المنهج التطبيقي، التدريب العملي الميداني، ومشروع التخرج الهندسي.</p>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined">work</span>
+<h4 class="font-bold">فرص العمل للخرّيجين</h4>
+</div>
+<ul class="text-on-surface-variant list-disc pr-5 space-y-1">
+<li class="">مهندس تصميم معماري وإنشائي</li>
+<li class="">إشراف وتنفيذ في المواقع الإنشائية والمشاريع التنموية</li>
+<li class="">تصميم وصيانة الأنظمة الكهربائية والإلكترونية</li>
+<li class="">مستشار فني لشركات البناء والمؤسسات الحكومية</li>
+</ul>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined">assignment</span>
+<h4 class="font-bold">شروط القبول</h4>
+</div>
+<p class="text-on-surface-variant">الحصول على شهادة الثانوية العامة (القسم العلمي) بمعدل لا يقل عن 75%، مع ضرورة اجتياز اختبار القبول الهندسي والمقابلة الشخصية للكلية.</p>
+</div>
+</div>
+</div>
+
+<!-- Law Details -->
+<div class="details-panel bg-white p-10 rounded-2xl border-2 border-primary shadow-2xl" id="details-law">
+<div class="flex justify-between items-start mb-8">
+<h2 class="font-display-lg text-headline-md text-primary">تفاصيل كلية القانون</h2>
+<button class="p-2 hover:bg-surface-variant rounded-full" onclick="closeDetails()"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined">schedule</span>
+<h4 class="font-bold">مدة الدراسة</h4>
+</div>
+<p class="text-on-surface-variant">4 سنوات أكاديمية (8 فصول دراسية) بنظام الساعات المعتمدة.</p>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined">work</span>
+<h4 class="font-bold">فرص العمل للخرّيجين</h4>
+</div>
+<ul class="text-on-surface-variant list-disc pr-5 space-y-1">
+<li class="">مستشار قانوني للشركات والمؤسسات</li>
+<li class="">مزاولة مهنة المحاماة الحرة</li>
+<li class="">العمل في السلك القضائي والنيابة</li>
+<li class="">باحث قانوني بالوزارات والهيئات</li>
+</ul>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined">assignment</span>
+<h4 class="font-bold">شروط القبول</h4>
+</div>
+<p class="text-on-surface-variant">شهادة الثانوية العامة (القسمين العلمي أو الأدبي) بنسبة لا تقل عن 65% مع اجتياز المقابلة الشخصية للقبول.</p>
+</div>
+</div>
+</div>
+
+<!-- Languages Details -->
+<div class="details-panel bg-white p-10 rounded-2xl border-2 border-secondary shadow-2xl" id="details-lang">
+<div class="flex justify-between items-start mb-8">
+<h2 class="font-display-lg text-headline-md text-primary">تفاصيل كلية اللغة الإنجليزية والترجمة</h2>
+<button class="p-2 hover:bg-surface-variant rounded-full" onclick="closeDetails()"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined">schedule</span>
+<h4 class="font-bold">مدة الدراسة</h4>
+</div>
+<p class="text-on-surface-variant">4 سنوات دراسية تشتمل على تدريب عملي مكثف في الترجمة الفورية والتحريرية.</p>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined">work</span>
+<h4 class="font-bold">فرص العمل للخرّيجين</h4>
+</div>
+<ul class="text-on-surface-variant list-disc pr-5 space-y-1">
+<li class="">مترجم فوري وتحريري لدى الهيئات الدبلوماسية</li>
+<li class="">العمل في وكالات الأنباء ومؤسسات الإعلام</li>
+<li class="">مترجم وثائق وعقود تجارية للشركات</li>
+<li class="">التدريس الأكاديمي والتعليم المدرسي</li>
+</ul>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined">assignment</span>
+<h4 class="font-bold">شروط القبول</h4>
+</div>
+<p class="text-on-surface-variant">شهادة الثانوية العامة بنسبة لا تقل عن 60% مع اجتياز اختبار كفاءة اللغة الإنجليزية المعتمد من الكلية.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-20 bg-primary dark:bg-tertiary-container border-t-4 border-secondary-container">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto px-margin-desktop py-16">
+<div class="md:col-span-1">
+<h3 class="text-headline-md font-headline-md text-secondary-fixed mb-6">جامعة الحاضرة</h3>
+<p class="font-body-md text-primary-fixed-dim leading-relaxed">
+                    صرح أكاديمي رائد في مدينة بنغازي، يسعى لتقديم تعليم متميز يواكب المعايير الدولية.
+                </p>
+</div>
+<div>
+<h4 class="text-on-primary font-bold mb-6">روابط سريعة</h4>
+<ul class="space-y-3 font-body-md">
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer hover:translate-x-1 transition-transform" href="../_1/code.html">عن الجامعة</a></li>
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer hover:translate-x-1 transition-transform" href="../_5/code.html">الكليات والتخصصات</a></li>
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer hover:translate-x-1 transition-transform" href="../_11/code.html">بوابة التسجيل والقبول</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-on-primary font-bold mb-6">اتصل بنا</h4>
+<ul class="space-y-3 font-body-md text-primary-fixed-dim">
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer hover:translate-x-1 transition-transform" href="../_1/code.html">عن الجامعة</a></li>
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer hover:translate-x-1 transition-transform" href="../al_hadhara_university_website/admin.html">بوابة الإدارة (لوحة التحكم)</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-on-primary font-bold mb-6">التحقق من الشهادات</h4>
+<div class="bg-primary-container p-4 rounded-lg">
+<p class="text-xs text-on-primary-container mb-3">يمكن للجهات الرسمية التحقق من صحة الشهادات الصادرة من خلال بوابة التحقق.</p>
+<button class="w-full bg-secondary-fixed text-on-secondary-fixed py-2 rounded font-bold hover:bg-secondary transition-colors">بوابة التحقق</button>
+</div>
+</div>
+</div>
+<div class="border-t border-white/10 py-6 text-center">
+<p class="font-body-md text-primary-fixed-dim">© 2024 جامعة الحاضرة - فرع بنغازي. جميع الحقوق محفوظة.</p>
+</div>
+</footer>
+<script>
+        function toggleDetails(faculty) {
+            const container = document.getElementById('details-container');
+            const panels = document.querySelectorAll('.details-panel');
+            const targetPanel = document.getElementById(`details-${faculty}`);
+
+            // Close all others
+            panels.forEach(p => {
+                p.classList.remove('open');
+                p.style.display = 'none';
+            });
+            
+            if (targetPanel) {
+                container.classList.remove('hidden');
+                targetPanel.style.display = 'block';
+                // Reflow
+                targetPanel.offsetHeight;
+                setTimeout(() => {
+                    targetPanel.classList.add('open');
+                    targetPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 50);
+            }
+        }
+
+        function closeDetails() {
+            const panels = document.querySelectorAll('.details-panel');
+            panels.forEach(p => {
+                p.classList.remove('open');
+            });
+            setTimeout(() => {
+                panels.forEach(p => p.style.display = 'none');
+                document.getElementById('details-container').classList.add('hidden');
+            }, 300);
+        }
+
+        // Simple animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.faculty-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+
+        // Dark Mode Logic
+        function initTheme() {
+            const theme = localStorage.getItem('theme') || 'light';
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                updateThemeToggleIcons(true);
+            } else {
+                document.documentElement.classList.remove('dark');
+                updateThemeToggleIcons(false);
+            }
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateThemeToggleIcons(false);
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeToggleIcons(true);
+            }
+        }
+
+        function updateThemeToggleIcons(isDark) {
+            const icons = document.querySelectorAll('.theme-toggle-icon');
+            icons.forEach(icon => {
+                icon.innerText = isDark ? 'light_mode' : 'dark_mode';
+            });
+        }
+        
+        // Load theme preferences
+        window.addEventListener('DOMContentLoaded', initTheme);
+    </script>
+
+
+</body></html>

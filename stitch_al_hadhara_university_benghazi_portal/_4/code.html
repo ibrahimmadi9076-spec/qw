@@ -1,0 +1,942 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>جامعة الحاضرة - الخدمات الإلكترونية</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#d5e3fd",
+                    "primary": "#002045",
+                    "primary-fixed": "#d6e3ff",
+                    "on-tertiary-container": "#9c9fa1",
+                    "primary-container": "#1a365d",
+                    "secondary-fixed-dim": "#e9c349",
+                    "surface-container": "#e6eeff",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#d5e3fd",
+                    "on-primary-container": "#86a0cd",
+                    "inverse-surface": "#233144",
+                    "surface-container-low": "#eff4ff",
+                    "inverse-primary": "#adc7f7",
+                    "secondary": "#735c00",
+                    "primary-fixed-dim": "#adc7f7",
+                    "on-secondary-container": "#745c00",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#ccdbf4",
+                    "tertiary": "#1d2123",
+                    "on-background": "#0d1c2f",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface-tint": "#455f88",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#fed65b",
+                    "surface": "#f8f9ff",
+                    "tertiary-container": "#333638",
+                    "on-tertiary-fixed": "#191c1e",
+                    "outline-variant": "#c4c6cf",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#574500",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#001b3c",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "secondary-fixed": "#ffe088",
+                    "on-surface": "#0d1c2f",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary-fixed": "#e0e3e5",
+                    "outline": "#74777f",
+                    "inverse-on-surface": "#ebf1ff",
+                    "background": "#f8f9ff",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#dde9ff",
+                    "on-surface-variant": "#43474e",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#241a00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "container-max": "1280px",
+                    "base-unit": "8px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Cairo"],
+                    "display-lg": ["Cairo"],
+                    "body-md": ["Cairo"],
+                    "headline-md": ["Cairo"],
+                    "label-sm": ["Cairo"],
+                    "display-lg-mobile": ["Cairo"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-sm": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Cairo', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .hero-mesh {
+            background: radial-gradient(at 0% 0%, rgba(0,32,69,0.1) 0%, transparent 50%),
+                        radial-gradient(at 100% 100%, rgba(254,214,91,0.05) 0%, transparent 50%);
+        }
+        
+        /* Dark Mode overrides */
+        .dark body, .dark main {
+            background-color: #0b0f19 !important;
+            color: #f8fafc !important;
+        }
+        .dark header, .dark nav {
+            background-color: rgba(11, 15, 25, 0.9) !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark .bg-white, .dark .bg-surface-container-lowest, .dark .bg-surface, .dark .bg-surface-bright {
+            background-color: #121826 !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark .text-primary, .dark h1, .dark h2, .dark h3, .dark h4 {
+            color: #adc7f7 !important;
+        }
+        .dark .text-on-surface-variant {
+            color: #94a3b8 !important;
+        }
+        .dark input, .dark select, .dark textarea {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        .dark .bg-surface-container-low, .dark .bg-surface-container, .dark .bg-surface-container-high, .dark .bg-surface-container-highest {
+            background-color: #1e293b !important;
+            color: #f8fafc !important;
+        }
+        .dark .text-secondary {
+            color: #ffe088 !important;
+        }
+        .dark .border-secondary {
+            border-color: #ffe088 !important;
+        }
+        .dark .bg-secondary {
+            background-color: #735c00 !important;
+            color: #ffffff !important;
+        }
+        .dark .bg-primary {
+            background-color: #0b0f19 !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm h-20">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-full">
+<div class="flex items-center gap-8">
+<span class="text-headline-md font-bold text-primary">جامعة الحاضرة</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="../al_hadhara_university_website/code.html">الرئيسية</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="../_1/code.html">عن الجامعة</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="../_5/code.html">الكليات</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="../_11/code.html">القبول</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-body-lg text-body-lg text-primary cursor-pointer hover:scale-105 transition-transform mr-2">Ar/En</span>
+<button onclick="toggleTheme()" class="flex items-center justify-center p-2 rounded-full border border-primary hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined theme-toggle-icon text-primary">dark_mode</span>
+</button>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary text-3xl">menu</span>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative py-24 hero-mesh overflow-hidden">
+<div class="absolute inset-0 z-0">
+
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop relative z-10">
+<div class="max-w-2xl">
+<h1 class="font-display-lg text-display-lg text-primary mb-6">بوابتك للتميز الرقمي</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                        توفر جامعة الحاضرة منظومة متكاملة من الخدمات الإلكترونية لتسهيل المسيرة الأكاديمية للطلاب وأعضاء هيئة التدريس، مما يضمن وصولاً سريعاً وفعالاً لكافة الموارد الجامعية.
+                    </p>
+<div class="flex gap-4">
+<a href="#" class="bg-primary text-on-primary px-8 py-3 rounded-xl font-bold flex items-center gap-2 hover:scale-102 transition-transform shadow-lg shadow-primary/20"><span class="">دليل الاستخدام</span><span class="material-symbols-outlined">help_center</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Grid (Bento Style) -->
+<section class="py-20 bg-surface">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex items-center justify-between mb-12">
+<div class="flex flex-col gap-2">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-3">
+<span class="w-12 h-1 bg-secondary rounded-full"></span>
+                            قائمة الخدمات الرقمية
+                        </h2>
+<p class="text-on-surface-variant font-body-md pr-15">اختر الخدمة التي ترغب في الوصول إليها</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-gutter auto-rows-[220px]">
+<!-- Student Portal (Large) -->
+<div onclick="openServiceModal('portal')" class="md:col-span-2 md:row-span-2 group service-card relative bg-surface-container-low rounded-xl border border-outline-variant/30 p-8 flex flex-col justify-between overflow-hidden cursor-pointer transition-all hover:shadow-xl hover:shadow-primary/5">
+<div class="absolute top-0 left-0 w-full h-1 bg-secondary"></div>
+<div class="relative z-10">
+<div class="service-icon w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-on-primary mb-6 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl" data-icon="account_circle">account_circle</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">بوابة الطالب</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">إدارة ملفك الأكاديمي، التسجيل الفصلي، ومتابعة البيانات الشخصية بشكل مباشر وآمن.</p>
+</div>
+<div class="flex justify-between items-end relative z-10">
+<a href="javascript:void(0)" class="text-primary font-bold flex items-center gap-1 group-hover:gap-3 transition-all">دخول النظام<span class="material-symbols-outlined">arrow_back</span></a>
+</div>
+<div class="absolute -bottom-10 -left-10 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[200px]" data-icon="school">school</span>
+</div>
+</div>
+<!-- LMS (E-Learning) -->
+<div onclick="openServiceModal('lms')" class="md:col-span-2 group service-card bg-surface-container-highest rounded-xl border border-outline-variant/30 p-6 flex flex-col justify-between cursor-pointer transition-all hover:shadow-lg">
+<div class="flex items-center gap-6">
+<div class="service-icon w-14 h-14 bg-secondary-container rounded-xl flex items-center justify-center text-on-secondary-container transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="menu_book">menu_book</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">المنصة التعليمية LMS</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">المحاضرات، الواجبات، والتفاعل الدراسي.</p>
+</div>
+</div>
+<span class="material-symbols-outlined self-end text-primary group-hover:translate-x-[-10px] transition-transform">arrow_back</span>
+</div>
+<!-- Results -->
+<div onclick="openServiceModal('results')" class="group service-card bg-white rounded-xl border border-outline-variant/30 p-6 flex flex-col justify-between cursor-pointer transition-all hover:shadow-lg">
+<div class="service-icon w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg text-primary mb-4 transition-transform duration-300">
+<span class="material-symbols-outlined text-2xl" data-icon="fact_check">fact_check</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">النتائج الدراسية</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-2">عرض النتائج النهائية للفصول الدراسية.</p>
+</div>
+<!-- Schedule -->
+<div onclick="openServiceModal('schedule')" class="group service-card bg-white rounded-xl border border-outline-variant/30 p-6 flex flex-col justify-between cursor-pointer transition-all hover:shadow-lg">
+<div class="service-icon w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg text-primary mb-4 transition-transform duration-300">
+<span class="material-symbols-outlined text-2xl" data-icon="calendar_month">calendar_month</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">الجداول الدراسية</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-2">مواعيد المحاضرات والقاعات الدراسية.</p>
+</div>
+<!-- E-Library (Wide) -->
+<div class="md:col-span-4 group service-card bg-primary-container rounded-xl p-8 flex items-center gap-8 cursor-pointer overflow-hidden relative transition-all hover:shadow-xl">
+<div class="relative z-10 flex-1">
+<h3 class="font-headline-md text-headline-md text-white mb-2">المكتبة الرقمية</h3>
+<p class="font-body-md text-body-md text-on-primary-container mb-4">آلاف المصادر العلمية، الأبحاث، والكتب الإلكترونية في متناول يدك.</p>
+<a href="#" class="bg-secondary text-on-secondary px-6 py-2 rounded-lg font-bold text-sm inline-block">تصفح المصادر</a>
+</div>
+<div class="relative z-10 service-icon transition-transform duration-500">
+<span class="material-symbols-outlined text-7xl text-on-primary-container/30" data-icon="local_library">local_library</span>
+</div>
+<div class="absolute inset-0 bg-gradient-to-br from-primary/50 to-transparent"></div>
+</div>
+<!-- Tech Support -->
+<div class="md:col-span-4 group bg-surface-container-low rounded-xl border border-dashed border-outline border-2 p-8 flex flex-col md:flex-row items-center justify-between gap-6 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 bg-error-container rounded-full flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined text-3xl" data-icon="support_agent">support_agent</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">الدعم الفني والتقني</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">هل تواجه مشكلة في أحد الأنظمة؟ فريقنا متاح لمساعدتك على مدار الساعة.</p>
+</div>
+</div>
+<a href="#" class="bg-primary text-on-primary px-10 py-3 rounded-full font-bold hover:scale-105 transition-transform inline-block">فتح تذكرة دعم</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="py-16 bg-primary text-on-primary">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-gutter text-center">
+<div>
+<div class="text-4xl font-extrabold mb-2 text-secondary-fixed">+15k</div>
+<div class="text-on-primary-container font-body-md">مستخدم نشط</div>
+</div>
+<div>
+<div class="text-4xl font-extrabold mb-2 text-secondary-fixed">99.9%</div>
+<div class="text-on-primary-container font-body-md">توافر الخدمة</div>
+</div>
+<div>
+<div class="text-4xl font-extrabold mb-2 text-secondary-fixed">24/7</div>
+<div class="text-on-primary-container font-body-md">دعم تقني</div>
+</div>
+<div>
+<div class="text-4xl font-extrabold mb-2 text-secondary-fixed">100+</div>
+<div class="text-on-primary-container font-body-md">خدمة إلكترونية</div>
+</div>
+</div>
+</section>
+<!-- Service Modal -->
+<div id="serviceModal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-primary/70 backdrop-blur-sm transition-opacity duration-300" onclick="closeServiceModal()"></div>
+    <!-- Modal Content Box -->
+    <div class="relative bg-white dark:bg-slate-900 border border-outline-variant/30 rounded-2xl w-full max-w-2xl mx-4 overflow-hidden shadow-2xl z-10 transition-all duration-300 transform scale-95 opacity-0 flex flex-col max-h-[85vh]" id="modalContainer">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant/20 bg-surface-container-low dark:bg-slate-800 text-primary dark:text-inverse-primary">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-3xl text-secondary" id="modalIcon">school</span>
+                <h3 class="font-headline-md text-xl font-bold" id="modalTitleText">بوابة الطالب</h3>
+            </div>
+            <button onclick="closeServiceModal()" class="text-on-surface-variant hover:text-primary dark:hover:text-white p-1.5 rounded-full hover:bg-surface-container-high transition-colors">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+        </div>
+        <!-- Modal Body -->
+        <div class="p-6 overflow-y-auto flex-1 dark:text-slate-250" id="modalBody">
+            <!-- Content dynamic injection -->
+        </div>
+    </div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-20 bg-primary dark:bg-tertiary-container border-t-4 border-secondary-container">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto px-margin-desktop py-16">
+<div class="flex flex-col gap-4">
+<span class="text-headline-md font-headline-md text-secondary-fixed">جامعة الحاضرة</span>
+<p class="font-body-md text-body-md text-primary-fixed-dim">المقر الرئيسي: بنغازي - منطقة فينيسيا. نهدف للتميز الأكاديمي والريادة في التعليم العالي.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-white font-bold text-lg mb-2">روابط سريعة</h4>
+<ul class="flex flex-col gap-3">
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer" href="../_1/code.html">عن الجامعة</a></li>
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer" href="../_5/code.html">الكليات والتخصصات</a></li>
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer" href="../_11/code.html">بوابة القبول والتسجيل</a></li>
+<li class=""><a class="text-secondary-fixed hover:text-on-primary font-bold transition-colors cursor-pointer" href="../al_hadhara_university_website/admin.html">بوابة الإدارة (لوحة التحكم)</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-white font-bold text-lg mb-2">تواصل معنا</h4>
+<div class="flex gap-4">
+<div class="w-10 h-10 bg-surface-container-highest/10 rounded-full flex items-center justify-center text-secondary-fixed hover:bg-secondary-container hover:text-on-secondary-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">share</span>
+</div>
+<div class="w-10 h-10 bg-surface-container-highest/10 rounded-full flex items-center justify-center text-secondary-fixed hover:bg-secondary-container hover:text-on-secondary-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">call</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-white font-bold text-lg mb-2">النشرة الإخبارية</h4>
+<div class="flex gap-2">
+<input class="bg-primary-container border-none rounded-lg p-2 text-white placeholder-on-primary-container/50 w-full focus:ring-2 focus:ring-secondary" placeholder="بريدك الإلكتروني" type="email">
+<button class="bg-secondary text-on-secondary px-4 py-2 rounded-lg">اشترك</button>
+</div>
+</div>
+</div>
+<div class="border-t border-primary-container py-8 text-center">
+<p class="font-body-md text-body-md text-primary-fixed-dim">© 2024 جامعة الحاضرة - فرع بنغازي. جميع الحقوق محفوظة.</p>
+</div>
+</footer>
+<script>
+        // Micro-interactions and subtle effects
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const icon = card.querySelector('.service-icon');
+                if(icon) icon.style.transform = 'scale(1.1) rotate(-5deg)';
+            });
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('.service-icon');
+                if(icon) icon.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        // Sticky Header Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        // Dark Mode Logic
+        function initTheme() {
+            const theme = localStorage.getItem('theme') || 'light';
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                updateThemeToggleIcons(true);
+            } else {
+                document.documentElement.classList.remove('dark');
+                updateThemeToggleIcons(false);
+            }
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateThemeToggleIcons(false);
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeToggleIcons(true);
+            }
+        }
+
+        function updateThemeToggleIcons(isDark) {
+            const icons = document.querySelectorAll('.theme-toggle-icon');
+            icons.forEach(icon => {
+                icon.innerText = isDark ? 'light_mode' : 'dark_mode';
+            });
+        }
+        
+        // Service Modals Logic
+        const serviceModal = document.getElementById('serviceModal');
+        const modalContainer = document.getElementById('modalContainer');
+        const modalTitleText = document.getElementById('modalTitleText');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalBody = document.getElementById('modalBody');
+
+        const serviceData = {
+            portal: {
+                title: "بوابة الطالب الإلكترونية",
+                icon: "account_circle",
+                getContent: () => `
+                    <div id="portal-content" class="text-right">
+                        <div class="text-center mb-6">
+                            <span class="material-symbols-outlined text-6xl text-primary mb-2">account_circle</span>
+                            <p class="text-on-surface-variant text-sm">قم بتسجيل الدخول للوصول إلى بياناتك الأكاديمية</p>
+                        </div>
+                        <form id="portal-login-form" onsubmit="handlePortalLogin(event)" class="space-y-4 max-w-sm mx-auto">
+                            <div>
+                                <label class="block text-sm font-semibold mb-1 text-primary dark:text-inverse-primary">رقم القيد</label>
+                                <input type="text" required id="portal-student-id" placeholder="مثال: 21810452" class="w-full rounded-lg border border-outline px-4 py-2 bg-surface dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1 text-primary dark:text-inverse-primary">كلمة المرور</label>
+                                <input type="password" required placeholder="••••••••" class="w-full rounded-lg border border-outline px-4 py-2 bg-surface dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none">
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-primary text-on-primary font-bold rounded-lg hover:bg-primary-container transition-colors shadow-md mt-6 flex items-center justify-center gap-2">
+                                <span>تسجيل الدخول</span>
+                                <span class="material-symbols-outlined text-sm">login</span>
+                            </button>
+                        </form>
+                    </div>
+                `
+            },
+            lms: {
+                title: "المنصة التعليمية LMS",
+                icon: "menu_book",
+                getContent: () => `
+                    <div id="lms-content" class="text-right">
+                        <div class="text-center mb-6">
+                            <span class="material-symbols-outlined text-6xl text-secondary mb-2">menu_book</span>
+                            <p class="text-on-surface-variant text-sm">ادخل إلى الفصول الافتراضية والواجبات اليومية</p>
+                        </div>
+                        <form id="lms-login-form" onsubmit="handleLMSLogin(event)" class="space-y-4 max-w-sm mx-auto">
+                            <div>
+                                <label class="block text-sm font-semibold mb-1 text-primary dark:text-inverse-primary">البريد الإلكتروني للجامعة</label>
+                                <input type="email" required placeholder="student@alhadhara.edu.ly" class="w-full rounded-lg border border-outline px-4 py-2 bg-surface dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1 text-primary dark:text-inverse-primary">كلمة المرور</label>
+                                <input type="password" required placeholder="••••••••" class="w-full rounded-lg border border-outline px-4 py-2 bg-surface dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none">
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-secondary text-on-primary font-bold rounded-lg hover:bg-secondary/90 transition-colors shadow-md mt-6 flex items-center justify-center gap-2">
+                                <span>تسجيل الدخول للمنصة</span>
+                                <span class="material-symbols-outlined text-sm">school</span>
+                            </button>
+                        </form>
+                    </div>
+                `
+            },
+            results: {
+                title: "نتائج الطلاب الدراسية",
+                icon: "fact_check",
+                getContent: () => `
+                    <div id="results-content" class="text-right">
+                        <div class="text-center mb-6">
+                            <span class="material-symbols-outlined text-6xl text-primary mb-2">fact_check</span>
+                            <p class="text-on-surface-variant text-sm">استعلم عن نتائجك للفصول الدراسية</p>
+                        </div>
+                        <form id="results-form" onsubmit="handleSearchResults(event)" class="space-y-4 max-w-sm mx-auto">
+                            <div>
+                                <label class="block text-sm font-semibold mb-1 text-primary dark:text-inverse-primary">رقم القيد</label>
+                                <input type="text" required id="results-student-id" placeholder="مثال: 21810452" class="w-full rounded-lg border border-outline px-4 py-2 bg-surface dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1 text-primary dark:text-inverse-primary">الفصل الدراسي</label>
+                                <select required class="w-full rounded-lg border border-outline px-4 py-2 bg-surface dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none">
+                                    <option value="fall2025">خريف 2025</option>
+                                    <option value="spring2026">ربيع 2026</option>
+                                    <option value="fall2026" selected>خريف 2026 (الحالي)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-primary text-on-primary font-bold rounded-lg hover:bg-primary-container transition-colors shadow-md mt-6 flex items-center justify-center gap-2">
+                                <span>استعلام عن النتيجة</span>
+                                <span class="material-symbols-outlined text-sm">search</span>
+                            </button>
+                        </form>
+                    </div>
+                `
+            },
+            schedule: {
+                title: "جدول المحاضرات الأسبوعي",
+                icon: "calendar_month",
+                getContent: () => `
+                    <div id="schedule-content" class="text-right">
+                        <div class="flex flex-col sm:flex-row gap-4 justify-between items-center mb-6 bg-surface-container-low dark:bg-slate-800 p-4 rounded-xl border border-outline-variant/30">
+                            <div>
+                                <label class="block text-xs text-on-surface-variant font-bold mb-1">اختر التخصص والصف الدراسي</label>
+                                <select id="schedule-select" onchange="updateScheduleTable()" class="rounded-lg border border-outline px-3 py-1.5 bg-surface dark:bg-slate-700 text-sm focus:ring-2 focus:ring-primary outline-none">
+                                    <option value="it_se_3">كلية تقنية المعلومات - هندسة برمجيات (المستوى الثالث)</option>
+                                    <option value="eng_arch_2">كلية الهندسة - هندسة معمارية (المستوى الثاني)</option>
+                                    <option value="bus_admin_1">كلية إدارة الأعمال - إدارة تسويق (المستوى الأول)</option>
+                                </select>
+                            </div>
+                            <button onclick="window.print()" class="px-4 py-2 border border-outline rounded-lg flex items-center gap-2 text-sm hover:bg-surface-container-high transition-all text-primary dark:text-inverse-primary dark:border-slate-600">
+                                <span class="material-symbols-outlined text-sm">print</span>
+                                <span>طباعة الجدول</span>
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto border border-outline-variant/40 rounded-xl">
+                            <table class="w-full text-right text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-primary text-on-primary">
+                                        <th class="p-3 border-b border-outline-variant/30">اليوم</th>
+                                        <th class="p-3 border-b border-outline-variant/30">08:30 - 10:00</th>
+                                        <th class="p-3 border-b border-outline-variant/30">10:15 - 11:45</th>
+                                        <th class="p-3 border-b border-outline-variant/30">12:00 - 13:30</th>
+                                        <th class="p-3 border-b border-outline-variant/30">13:45 - 15:15</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="schedule-table-body" class="divide-y divide-outline-variant/20 bg-white dark:bg-slate-800">
+                                    <!-- Dynamic schedule rows will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `
+            },
+            email: {
+                title: "بريد الجامعة الإلكتروني",
+                icon: "mail",
+                getContent: () => `
+                    <div id="email-content" class="text-right">
+                        <div class="text-center mb-6">
+                            <span class="material-symbols-outlined text-6xl text-secondary mb-2">mail</span>
+                            <p class="text-on-surface-variant text-sm">قم بتسجيل الدخول إلى بريدك الجامعي الرسمي Outlook Web App</p>
+                        </div>
+                        <form id="email-login-form" onsubmit="handleEmailLogin(event)" class="space-y-4 max-w-sm mx-auto">
+                            <div>
+                                <label class="block text-sm font-semibold mb-1 text-primary dark:text-inverse-primary">البريد الجامعي</label>
+                                <input type="email" required id="email-username" placeholder="username@alhadhara.edu.ly" class="w-full rounded-lg border border-outline px-4 py-2 bg-surface dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1 text-primary dark:text-inverse-primary">كلمة المرور</label>
+                                <input type="password" required placeholder="••••••••" class="w-full rounded-lg border border-outline px-4 py-2 bg-surface dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none">
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-primary text-on-primary font-bold rounded-lg hover:bg-primary-container transition-colors shadow-md mt-6 flex items-center justify-center gap-2">
+                                <span>تسجيل الدخول للبريد</span>
+                                <span class="material-symbols-outlined text-sm">login</span>
+                            </button>
+                        </form>
+                    </div>
+                `
+            }
+        };
+
+        function openServiceModal(serviceKey) {
+            const data = serviceData[serviceKey];
+            if (!data) return;
+
+            modalTitleText.innerText = data.title;
+            modalIcon.innerText = data.icon;
+            modalBody.innerHTML = data.getContent();
+
+            serviceModal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContainer.classList.remove('scale-95', 'opacity-0');
+                modalContainer.classList.add('scale-100', 'opacity-100');
+            }, 10);
+
+            if (serviceKey === 'schedule') {
+                updateScheduleTable();
+            }
+        }
+
+        function closeServiceModal() {
+            modalContainer.classList.remove('scale-100', 'opacity-100');
+            modalContainer.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                serviceModal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Mock Action Handlers
+        function handlePortalLogin(e) {
+            e.preventDefault();
+            const id = document.getElementById('portal-student-id').value;
+            modalBody.innerHTML = `
+                <div class="space-y-6 text-right">
+                    <div class="flex items-center gap-4 bg-primary/5 dark:bg-primary/20 p-4 rounded-xl border border-primary/20">
+                        <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-2xl">أ</div>
+                        <div>
+                            <h4 class="font-bold text-lg text-primary dark:text-inverse-primary">أحمد علي محمد الشريف</h4>
+                            <p class="text-sm text-on-surface-variant">رقم القيد: ${id} | قسم هندسة البرمجيات</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-surface-container-low dark:bg-slate-800 p-4 rounded-xl border border-outline-variant/30 text-center">
+                            <span class="block text-2xl font-bold text-secondary">3.65</span>
+                            <span class="text-xs text-on-surface-variant">المعدل التراكمي GPA</span>
+                        </div>
+                        <div class="bg-surface-container-low dark:bg-slate-800 p-4 rounded-xl border border-outline-variant/30 text-center">
+                            <span class="block text-2xl font-bold text-secondary">16 ساعة</span>
+                            <span class="text-xs text-on-surface-variant">الساعات المسجلة</span>
+                        </div>
+                        <div class="bg-surface-container-low dark:bg-slate-800 p-4 rounded-xl border border-outline-variant/30 text-center">
+                            <span class="block text-lg font-bold text-primary dark:text-inverse-primary">نشط</span>
+                            <span class="text-xs text-on-surface-variant">حالة القيد</span>
+                        </div>
+                        <div class="bg-surface-container-low dark:bg-slate-800 p-4 rounded-xl border border-outline-variant/30 text-center">
+                            <span class="block text-lg font-bold text-primary dark:text-inverse-primary">خريف 2026</span>
+                            <span class="text-xs text-on-surface-variant">الفصل الدراسي الحالي</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h5 class="font-bold text-sm text-primary dark:text-inverse-primary border-r-4 border-secondary pr-2">المقررات المسجلة حالياً</h5>
+                        <ul class="divide-y divide-outline-variant/20 border border-outline-variant/30 rounded-xl overflow-hidden bg-white dark:bg-slate-800">
+                            <li class="p-3 flex justify-between items-center text-sm">
+                                <span>برمجة ويب (CS320)</span>
+                                <span class="bg-primary-container/30 text-primary dark:text-inverse-primary px-2.5 py-0.5 rounded-full text-xs font-semibold">3 ساعات</span>
+                            </li>
+                            <li class="p-3 flex justify-between items-center text-sm">
+                                <span>تحليل وتصميم نظم (CS312)</span>
+                                <span class="bg-primary-container/30 text-primary dark:text-inverse-primary px-2.5 py-0.5 rounded-full text-xs font-semibold">3 ساعات</span>
+                            </li>
+                            <li class="p-3 flex justify-between items-center text-sm">
+                                <span>أمن شبكات وحاسوب (CS330)</span>
+                                <span class="bg-primary-container/30 text-primary dark:text-inverse-primary px-2.5 py-0.5 rounded-full text-xs font-semibold">3 ساعات</span>
+                            </li>
+                            <li class="p-3 flex justify-between items-center text-sm">
+                                <span>رياضيات متقطعة 2 (MAT202)</span>
+                                <span class="bg-primary-container/30 text-primary dark:text-inverse-primary px-2.5 py-0.5 rounded-full text-xs font-semibold">3 ساعات</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openServiceModal('portal')" class="w-full py-2.5 border border-outline rounded-lg text-sm text-error hover:bg-error-container/20 transition-all font-bold">تسجيل الخروج من البوابة</button>
+                </div>
+            `;
+        }
+
+        function handleLMSLogin(e) {
+            e.preventDefault();
+            modalBody.innerHTML = `
+                <div class="space-y-6 text-right">
+                    <div class="bg-secondary-container/10 p-4 rounded-xl border border-secondary-container text-center">
+                        <h4 class="font-bold text-secondary text-lg mb-1">المنصة التعليمية LMS</h4>
+                        <p class="text-sm text-on-surface-variant">مرحباً بك مجدداً في نظام إدارة التعلم لجامعة الحاضرة</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h5 class="font-bold text-sm text-primary dark:text-inverse-primary border-r-4 border-secondary pr-2">الفصول الافتراضية النشطة</h5>
+                        
+                        <div class="space-y-3">
+                            <div class="bg-surface-container-low dark:bg-slate-800 p-4 rounded-xl border border-outline-variant/30 space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-sm">مقرر برمجة ويب - CS320</span>
+                                    <span class="text-xs text-secondary font-bold">85% مكتمل</span>
+                                </div>
+                                <div class="w-full bg-outline-variant/30 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-secondary h-full rounded-full" style="width: 85%"></div>
+                                </div>
+                                <div class="flex justify-between text-xs pt-1">
+                                    <a href="javascript:void(0)" class="text-primary dark:text-inverse-primary font-bold hover:underline">عرض المحاضرات (12)</a>
+                                    <a href="javascript:void(0)" class="text-primary dark:text-inverse-primary font-bold hover:underline">الواجب القادم: غداً 10:00 م</a>
+                                </div>
+                            </div>
+
+                            <div class="bg-surface-container-low dark:bg-slate-800 p-4 rounded-xl border border-outline-variant/30 space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-sm">تحليل وتصميم نظم - CS312</span>
+                                    <span class="text-xs text-secondary font-bold">45% مكتمل</span>
+                                </div>
+                                <div class="w-full bg-outline-variant/30 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-secondary h-full rounded-full" style="width: 45%"></div>
+                                </div>
+                                <div class="flex justify-between text-xs pt-1">
+                                    <a href="javascript:void(0)" class="text-primary dark:text-inverse-primary font-bold hover:underline">عرض المحاضرات (6)</a>
+                                    <span class="text-on-surface-variant text-xs font-bold text-secondary">لا توجد واجبات معلقة</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-surface-container-low dark:bg-slate-800 p-4 rounded-xl border border-outline-variant/30 space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-sm">أمن شبكات وحاسوب - CS330</span>
+                                    <span class="text-xs text-secondary font-bold">70% مكتمل</span>
+                                </div>
+                                <div class="w-full bg-outline-variant/30 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-secondary h-full rounded-full" style="width: 70%"></div>
+                                </div>
+                                <div class="flex justify-between text-xs pt-1">
+                                    <a href="javascript:void(0)" class="text-primary dark:text-inverse-primary font-bold hover:underline">عرض المحاضرات (9)</a>
+                                    <a href="javascript:void(0)" class="text-error font-bold hover:underline">واجب متأخر!</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleSearchResults(e) {
+            e.preventDefault();
+            const id = document.getElementById('results-student-id').value;
+            modalBody.innerHTML = `
+                <div class="space-y-6 text-right">
+                    <div class="flex justify-between items-center border-b border-outline-variant/20 pb-4">
+                        <div>
+                            <h4 class="font-bold text-primary dark:text-inverse-primary text-md">الدرجات والنتائج للفصل الدراسي</h4>
+                            <p class="text-xs text-on-surface-variant">الطالب: أحمد علي محمد الشريف | رقم قيد: ${id}</p>
+                        </div>
+                        <div class="text-left">
+                            <span class="block text-2xl font-bold text-secondary">3.72</span>
+                            <span class="text-xs text-on-surface-variant">المعدل الفصلي GPA</span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-hidden border border-outline-variant/30 rounded-xl">
+                        <table class="w-full text-right text-sm">
+                            <thead>
+                                <tr class="bg-surface-container-high dark:bg-slate-800 text-primary dark:text-inverse-primary font-bold">
+                                    <th class="p-3 border-b border-outline-variant/30">رمز المادة</th>
+                                    <th class="p-3 border-b border-outline-variant/30">اسم المادة</th>
+                                    <th class="p-3 border-b border-outline-variant/30 text-center">ساعات المادة</th>
+                                    <th class="p-3 border-b border-outline-variant/30">الدرجة</th>
+                                    <th class="p-3 border-b border-outline-variant/30">التقدير</th>
+                                    <th class="p-3 border-b border-outline-variant/30">الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline-variant/20 bg-white dark:bg-slate-800">
+                                <tr>
+                                    <td class="p-3">CS320</td>
+                                    <td class="p-3">برمجة ويب</td>
+                                    <td class="p-3 text-center">3</td>
+                                    <td class="p-3 font-semibold">94</td>
+                                    <td class="p-3 font-bold text-green-600 dark:text-green-400">+A</td>
+                                    <td class="p-3 text-green-600 dark:text-green-400">ناجح</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3">CS312</td>
+                                    <td class="p-3">تحليل وتصميم نظم</td>
+                                    <td class="p-3 text-center">3</td>
+                                    <td class="p-3 font-semibold">88</td>
+                                    <td class="p-3 font-bold text-green-600 dark:text-green-400">B</td>
+                                    <td class="p-3 text-green-600 dark:text-green-400">ناجح</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3">CS330</td>
+                                    <td class="p-3">أمن شبكات وحاسوب</td>
+                                    <td class="p-3 text-center">3</td>
+                                    <td class="p-3 font-semibold">92</td>
+                                    <td class="p-3 font-bold text-green-600 dark:text-green-400">A</td>
+                                    <td class="p-3 text-green-600 dark:text-green-400">ناجح</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3">MAT202</td>
+                                    <td class="p-3">رياضيات متقطعة 2</td>
+                                    <td class="p-3 text-center">3</td>
+                                    <td class="p-3 font-semibold">82</td>
+                                    <td class="p-3 font-bold text-green-600 dark:text-green-400">+C</td>
+                                    <td class="p-3 text-green-600 dark:text-green-400">ناجح</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button onclick="openServiceModal('results')" class="w-full py-2.5 border border-outline rounded-lg text-sm text-primary dark:text-inverse-primary hover:bg-surface-container-high transition-all font-bold">استعلام جديد</button>
+                </div>
+            `;
+        }
+
+        const schedulesMock = {
+            it_se_3: `
+                <tr>
+                    <td class="p-3 font-bold border-l dark:border-slate-700 text-primary dark:text-inverse-primary">الأحد</td>
+                    <td class="p-3">برمجة ويب (قاعة 4)</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                    <td class="p-3">تحليل وتصميم نظم (قاعة 2)</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                </tr>
+                <tr>
+                    <td class="p-3 font-bold border-l dark:border-slate-700 text-primary dark:text-inverse-primary">الاثنين</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                    <td class="p-3">أمن شبكات (معمل 1)</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                    <td class="p-3">رياضيات متقطعة (قاعة 5)</td>
+                </tr>
+                <tr>
+                    <td class="p-3 font-bold border-l dark:border-slate-700 text-primary dark:text-inverse-primary">الثلاثاء</td>
+                    <td class="p-3">برمجة ويب (قاعة 4)</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                    <td class="p-3">تحليل وتصميم نظم (قاعة 2)</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                </tr>
+                <tr>
+                    <td class="p-3 font-bold border-l dark:border-slate-700 text-primary dark:text-inverse-primary">الأربعاء</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                    <td class="p-3">أمن شبكات (معمل 1)</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                    <td class="p-3">رياضيات متقطعة (قاعة 5)</td>
+                </tr>
+            `,
+            eng_arch_2: `
+                <tr>
+                    <td class="p-3 font-bold border-l dark:border-slate-700 text-primary dark:text-inverse-primary">الأحد</td>
+                    <td class="p-3">تصميم معماري 1 (المرسم 3)</td>
+                    <td class="p-3">تصميم معماري 1 (المرسم 3)</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                    <td class="p-3">تاريخ العمارة (قاعة 1)</td>
+                </tr>
+                <tr>
+                    <td class="p-3 font-bold border-l dark:border-slate-700 text-primary dark:text-inverse-primary">الاثنين</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                    <td class="p-3">ظل ومنظور (مرسم 1)</td>
+                    <td class="p-3">خواص مواد البناء (مدرج أ)</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                </tr>
+                <tr>
+                    <td class="p-3 font-bold border-l dark:border-slate-700 text-primary dark:text-inverse-primary">الثلاثاء</td>
+                    <td class="p-3">تصميم معماري 1 (المرسم 3)</td>
+                    <td class="p-3">تصميم معماري 1 (المرسم 3)</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                    <td class="p-3">رسم حر ومجسمات (مرسم 2)</td>
+                </tr>
+            `,
+            bus_admin_1: `
+                <tr>
+                    <td class="p-3 font-bold border-l dark:border-slate-700 text-primary dark:text-inverse-primary">الأحد</td>
+                    <td class="p-3">مبادئ الإدارة 1 (قاعة 6)</td>
+                    <td class="p-3">مبادئ الاقتصاد (قاعة 8)</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                    <td class="p-3">لغة إنجليزية 1 (قاعة 3)</td>
+                </tr>
+                <tr>
+                    <td class="p-3 font-bold border-l dark:border-slate-700 text-primary dark:text-inverse-primary">الاثنين</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                    <td class="p-3">محاسبة مالية 1 (مدرج ب)</td>
+                    <td class="p-3">محاسبة مالية 1 (مدرج ب)</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                </tr>
+                <tr>
+                    <td class="p-3 font-bold border-l dark:border-slate-700 text-primary dark:text-inverse-primary">الثلاثاء</td>
+                    <td class="p-3">مبادئ الإدارة 1 (قاعة 6)</td>
+                    <td class="p-3">مبادئ الاقتصاد (قاعة 8)</td>
+                    <td class="p-3 text-on-surface-variant/40">-</td>
+                    <td class="p-3">لغة إنجليزية 1 (قاعة 3)</td>
+                </tr>
+            `
+        };
+
+        function updateScheduleTable() {
+            const val = document.getElementById('schedule-select').value;
+            const body = document.getElementById('schedule-table-body');
+            if (body && schedulesMock[val]) {
+                body.innerHTML = schedulesMock[val];
+            }
+        }
+
+        function handleEmailLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email-username').value;
+            modalBody.innerHTML = `
+                <div class="space-y-4 text-right">
+                    <div class="flex justify-between items-center border-b border-outline-variant/30 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary dark:text-inverse-primary text-xl">inbox</span>
+                            <span class="font-bold text-sm">علبة الوارد (${email})</span>
+                        </div>
+                        <span class="text-xs bg-red-500 text-white font-bold px-2 py-0.5 rounded-full">3 غير مقروءة</span>
+                    </div>
+
+                    <div class="space-y-2 max-h-[45vh] overflow-y-auto">
+                        <div class="bg-primary/5 dark:bg-primary/25 border-r-4 border-primary p-3 rounded-lg text-sm cursor-pointer hover:bg-primary/10 transition-colors">
+                            <div class="flex justify-between text-xs text-on-surface-variant mb-1">
+                                <span class="font-bold text-primary dark:text-inverse-primary">قسم القبول والتسجيل</span>
+                                <span>اليوم، 10:15 ص</span>
+                            </div>
+                            <h6 class="font-bold text-xs mb-1 text-primary dark:text-white">إعلان بخصوص تسجيل الجداول والبطاقات الدراسية للفصل الحالي</h6>
+                            <p class="text-xs text-on-surface-variant line-clamp-1">السادة الطلاب، نعلمكم بأنه يجب استكمال إجراءات التسجيل في موعد أقصاه...</p>
+                        </div>
+
+                        <div class="bg-primary/5 dark:bg-primary/25 border-r-4 border-primary p-3 rounded-lg text-sm cursor-pointer hover:bg-primary/10 transition-colors">
+                            <div class="flex justify-between text-xs text-on-surface-variant mb-1">
+                                <span class="font-bold text-primary dark:text-inverse-primary">عميد كلية تقنية المعلومات</span>
+                                <span>أمس، 02:30 م</span>
+                            </div>
+                            <h6 class="font-bold text-xs mb-1 text-primary dark:text-white">دعوة لحضور ندوة ريادة الأعمال وتكنولوجيا البرمجيات</h6>
+                            <p class="text-xs text-on-surface-variant line-clamp-1">ندعو كافة طلاب الكلية والمهتمين بالريادة والبرمجة لحضور المحاضرة...</p>
+                        </div>
+
+                        <div class="bg-primary/5 dark:bg-primary/25 border-r-4 border-primary p-3 rounded-lg text-sm cursor-pointer hover:bg-primary/10 transition-colors">
+                            <div class="flex justify-between text-xs text-on-surface-variant mb-1">
+                                <span class="font-bold text-primary dark:text-inverse-primary">منصة LMS الأكاديمية</span>
+                                <span>قبل يومين</span>
+                            </div>
+                            <h6 class="font-bold text-xs mb-1 text-primary dark:text-white">تم نشر اختبار تجريبي جديد في مقرر أمن الحاسوب</h6>
+                            <p class="text-xs text-on-surface-variant line-clamp-1">الرجاء الدخول للمنصة وحل الواجب رقم 3 المتاح لكم عبر الحساب...</p>
+                        </div>
+
+                        <div class="p-3 rounded-lg border border-outline-variant/20 dark:border-slate-700 text-sm cursor-pointer hover:bg-surface-container-high transition-colors">
+                            <div class="flex justify-between text-xs text-on-surface-variant mb-1">
+                                <span>اتحاد الطلبة بالجامعة</span>
+                                <span>25 يوليو</span>
+                            </div>
+                            <h6 class="font-semibold text-xs mb-1">انطلاق دوري كرة القدم الخماسي لجامعة الحاضرة</h6>
+                            <p class="text-xs text-on-surface-variant line-clamp-1">ندعو كافة الفرق من الكليات المختلفة للتسجيل في المسابقة الرياضية...</p>
+                        </div>
+                    </div>
+
+                    <button onclick="openServiceModal('email')" class="w-full py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs text-on-surface dark:text-white transition-all font-semibold rounded-lg mt-3">تسجيل الخروج</button>
+                </div>
+            `;
+        }
+
+        // Load preference
+        window.addEventListener('DOMContentLoaded', initTheme);
+    </script>
+
+
+</body></html>

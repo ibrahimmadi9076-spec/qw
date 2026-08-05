@@ -1,0 +1,599 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>جامعة الحاضرة - القبول والتسجيل</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#d5e3fd",
+                    "primary": "#002045",
+                    "primary-fixed": "#d6e3ff",
+                    "on-tertiary-container": "#9c9fa1",
+                    "primary-container": "#1a365d",
+                    "secondary-fixed-dim": "#e9c349",
+                    "surface-container": "#e6eeff",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#d5e3fd",
+                    "on-primary-container": "#86a0cd",
+                    "inverse-surface": "#233144",
+                    "surface-container-low": "#eff4ff",
+                    "inverse-primary": "#adc7f7",
+                    "secondary": "#735c00",
+                    "primary-fixed-dim": "#adc7f7",
+                    "on-secondary-container": "#745c00",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#ccdbf4",
+                    "tertiary": "#1d2123",
+                    "on-background": "#0d1c2f",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface-tint": "#455f88",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#fed65b",
+                    "surface": "#f8f9ff",
+                    "tertiary-container": "#333638",
+                    "on-tertiary-fixed": "#191c1e",
+                    "outline-variant": "#c4c6cf",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#574500",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#001b3c",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "secondary-fixed": "#ffe088",
+                    "on-surface": "#0d1c2f",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary-fixed": "#e0e3e5",
+                    "outline": "#74777f",
+                    "inverse-on-surface": "#ebf1ff",
+                    "background": "#f8f9ff",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#dde9ff",
+                    "on-surface-variant": "#43474e",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#241a00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "container-max": "1280px",
+                    "base-unit": "8px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Cairo"],
+                    "display-lg": ["Cairo"],
+                    "body-md": ["Cairo"],
+                    "headline-md": ["Cairo"],
+                    "label-sm": ["Cairo"],
+                    "display-lg-mobile": ["Cairo"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-sm": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8f9ff;
+            color: #0d1c2f;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .step-line::after {
+            content: '';
+            position: absolute;
+            right: 20px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: #fed65b;
+        }
+        .step-line:last-child::after {
+            display: none;
+        }
+        
+        /* Dark Mode overrides */
+        .dark body, .dark main {
+            background-color: #0b0f19 !important;
+            color: #f8fafc !important;
+        }
+        .dark header, .dark nav {
+            background-color: rgba(11, 15, 25, 0.9) !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark .bg-white, .dark .bg-surface-container-lowest, .dark .bg-surface, .dark .bg-surface-bright {
+            background-color: #121826 !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark .text-primary, .dark h1, .dark h2, .dark h3, .dark h4 {
+            color: #adc7f7 !important;
+        }
+        .dark .text-on-surface-variant {
+            color: #94a3b8 !important;
+        }
+        .dark input, .dark select, .dark textarea {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        .dark .bg-surface-container-low, .dark .bg-surface-container, .dark .bg-surface-container-high, .dark .bg-surface-container-highest {
+            background-color: #1e293b !important;
+            color: #f8fafc !important;
+        }
+        .dark .text-secondary {
+            color: #ffe088 !important;
+        }
+        .dark .border-secondary {
+            border-color: #ffe088 !important;
+        }
+        .dark .bg-secondary {
+            background-color: #735c00 !important;
+            color: #ffffff !important;
+        }
+        .dark .bg-primary {
+            background-color: #0b0f19 !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+    </style>
+</head>
+<body class="bg-background">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm h-20">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-full">
+<div class="flex items-center gap-8">
+<span class="text-headline-md font-headline-md font-bold text-primary">جامعة الحاضرة</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95" href="../al_hadhara_university_website/code.html">الرئيسية</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95" href="../_1/code.html">عن الجامعة</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95" href="../_5/code.html">الكليات</a>
+<a class="font-body-lg text-body-lg text-secondary border-b-2 border-secondary font-bold pb-1 cursor-pointer active:scale-95" href="code.html">القبول</a></div>
+</div>
+<div class="flex items-center gap-4">
+
+<button class="text-primary font-bold hover:scale-105 transition-transform mr-2">Ar/En</button>
+<button onclick="toggleTheme()" class="flex items-center justify-center p-2 rounded-full border border-outline-variant/20 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined theme-toggle-icon text-primary">dark_mode</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-28 pb-20">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-desktop mb-16">
+<div class="relative rounded-xl overflow-hidden h-[400px] flex items-center">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A professional, wide-angle interior photograph of Al-Hadhara University's grand reception hall in Benghazi. The architecture is modern with high ceilings, polished marble floors, and elegant deep blue and gold accents. Soft sunlight streams through large glass panels, creating a welcoming, high-end academic atmosphere. The overall mood is prestigious and serene, perfectly aligned with the university's corporate and educational branding." style="background-image: url('https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg')"></div>
+<div class="absolute inset-0 bg-gradient-to-l from-primary/90 to-transparent"></div>
+<div class="relative z-10 p-12 max-w-2xl text-on-primary">
+<h1 class="font-display-lg text-display-lg mb-4">بوابة القبول والتسجيل</h1>
+<p class="font-body-lg text-body-lg opacity-90 leading-relaxed">
+                        ابدأ رحلتك الأكاديمية في صرح تعليمي يجمع بين عراقة التراث وحداثة الابتكار. نرحب بالمبدعين والطامحين لصناعة المستقبل.
+                    </p>
+<div class="mt-8 flex gap-4">
+<a class="bg-secondary-container text-on-secondary-container px-8 py-3 rounded-lg font-bold hover:scale-105 transition-transform flex items-center gap-2" href="#register-form">
+                            قدم الآن
+                            <span class="material-symbols-outlined">arrow_back</span>
+</a>
+<button class="border border-white/50 text-white px-8 py-3 rounded-lg font-bold hover:bg-white/10 transition-colors">دليل القبول</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Information Grid -->
+<section class="max-w-container-max mx-auto px-margin-desktop mb-32">
+<div class="bento-grid">
+<!-- Admission Conditions -->
+<div class="col-span-12 md:col-span-7 bg-white rounded-xl p-8 border border-outline-variant/30 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary text-4xl">verified_user</span>
+<h2 class="font-headline-md text-headline-md text-primary">شروط القبول العامة</h2>
+</div>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<p class="font-body-md text-body-md">الحصول على شهادة الثانوية العامة أو ما يعادلها بنجاح.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<p class="font-body-md text-body-md">اجتياز اختبارات القدرات والمقابلة الشخصية لبعض الكليات التخصصية.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<p class="font-body-md text-body-md">أن يكون الطالب لائقاً صحياً لمتابعة الدراسة في التخصص المطلوب.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<p class="font-body-md text-body-md">الالتزام بكافة اللوائح والأنظمة المعمول بها داخل جامعة الحاضرة.</p>
+</li>
+</ul>
+</div>
+<!-- Tuition Fees -->
+<div class="col-span-12 md:col-span-5 bg-primary text-on-primary rounded-xl p-8 shadow-md relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[150px]">payments</span>
+</div>
+<h2 class="font-headline-md text-headline-md mb-6">الرسوم الدراسية</h2>
+<div class="space-y-6">
+<div class="border-b border-white/20 pb-4">
+<span class="text-secondary-fixed text-label-sm block mb-1">رسوم التسجيل</span>
+<p class="font-headline-md text-headline-md">250 د.ل</p>
+</div>
+<div class="border-b border-white/20 pb-4">
+<span class="text-secondary-fixed text-label-sm block mb-1">متوسط سعر الساعة</span>
+<p class="font-headline-md text-headline-md">120 - 180 د.ل</p>
+<span class="text-xs opacity-60">* يختلف السعر حسب الكلية والتخصص</span>
+</div>
+<button class="w-full py-3 bg-white/10 hover:bg-white/20 transition-colors rounded-lg font-bold flex justify-center items-center gap-2">
+                            تحميل جدول الرسوم الكامل
+                            <span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<!-- Required Documents -->
+<div class="col-span-12 md:col-span-4 bg-surface-container-low rounded-xl p-8 border border-outline-variant/30">
+<div class="bg-primary-container text-on-primary w-12 h-12 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">description</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-4">المستندات المطلوبة</h2>
+<div class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+<p class="">• الشهادة الثانوية الأصلية.</p>
+<p class="">• كتيب العائلة (صور طبق الأصل).</p>
+<p class="">• عدد (6) صور شخصية حديثة.</p>
+<p class="">• شهادة ميلاد بالرقم الوطني.</p>
+<p class="">• الشهادة الصحية للطالب.</p>
+</div>
+</div>
+<!-- Registration Steps -->
+<div class="col-span-12 md:col-span-8 bg-white rounded-xl p-8 border border-outline-variant/30">
+<h2 class="font-headline-md text-headline-md text-primary mb-8">خطوات التسجيل الإلكتروني</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold mb-4">1</div>
+<h3 class="font-bold text-primary mb-2">تعبئة البيانات</h3>
+<p class="text-sm text-on-surface-variant">قم بإدخال بياناتك الشخصية والأكاديمية بدقة عبر النموذج الإلكتروني.</p>
+</div>
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold mb-4">2</div>
+<h3 class="font-bold text-primary mb-2">رفع الملفات</h3>
+<p class="text-sm text-on-surface-variant">أرفق نسخاً واضحة من المستندات المطلوبة بصيغة PDF أو JPG.</p>
+</div>
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold mb-4">3</div>
+<h3 class="font-bold text-primary mb-2">المراجعة والدفع</h3>
+<p class="text-sm text-on-surface-variant">سيتم مراجعة طلبك وإبلاغك بالقبول المبدئي لإتمام إجراءات الدفع.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Registration Form Section -->
+<section class="max-w-4xl mx-auto px-margin-desktop" id="register-form">
+<div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-outline-variant/30">
+<div class="bg-primary p-8 text-on-primary">
+<h2 class="font-display-lg-mobile text-display-lg-mobile mb-2">طلب تسجيل جديد</h2>
+<p class="opacity-80">يرجى ملء كافة الخانات المميزة بعلامة (*) لضمان معالجة طلبك</p>
+</div>
+<form class="p-8 space-y-8" id="registration-form">
+<!-- Personal Info -->
+<div class="space-y-6">
+<h3 class="text-primary font-bold border-r-4 border-secondary pr-3">المعلومات الشخصية</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-on-surface-variant">الاسم الكامل (رباعي) *</label>
+<input id="student-name" class="border-b border-outline p-3 focus:border-primary transition-colors bg-surface-container-lowest focus:ring-0" required="" type="text">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-on-surface-variant">الرقم الوطني *</label>
+<input id="national-id" class="border-b border-outline p-3 focus:border-primary transition-colors bg-surface-container-lowest focus:ring-0" required="" type="text" pattern="\d{12}" title="يرجى إدخال رقم وطني صحيح مكون من 12 رقماً">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-on-surface-variant">البريد الإلكتروني *</label>
+<input id="student-email" class="border-b border-outline p-3 focus:border-primary transition-colors bg-surface-container-lowest focus:ring-0" required="" type="email">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-on-surface-variant">رقم الهاتف *</label>
+<input id="student-phone" class="border-b border-outline p-3 focus:border-primary transition-colors bg-surface-container-lowest focus:ring-0" required="" type="tel" placeholder="09XXXXXXXX">
+</div>
+</div>
+</div>
+<!-- Academic Info -->
+<div class="space-y-6">
+<h3 class="text-primary font-bold border-r-4 border-secondary pr-3">الرغبة الدراسية</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-on-surface-variant">الكلية المطلوبة *</label>
+<select id="requested-college" class="border-b border-outline p-3 focus:border-primary transition-colors bg-surface-container-lowest focus:ring-0" required="">
+<option value="">اختر الكلية...</option>
+<option value="كلية الهندسة والتقنية">كلية الهندسة والتقنية</option>
+<option value="كلية الاقتصاد والعلوم السياسية">كلية الاقتصاد والعلوم السياسية</option>
+<option value="كلية تقنية المعلومات">كلية تقنية المعلومات</option>
+<option value="كلية الآداب والعلوم">كلية الآداب والعلوم</option>
+<option value="كلية القانون">كلية القانون</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-on-surface-variant">سنة التخرج من الثانوية *</label>
+<input id="graduation-year" class="border-b border-outline p-3 focus:border-primary transition-colors bg-surface-container-lowest focus:ring-0" max="2026" min="1990" required="" type="number">
+</div>
+</div>
+</div>
+<!-- File Upload -->
+<div class="space-y-6">
+<h3 class="text-primary font-bold border-r-4 border-secondary pr-3">المرفقات (PDF / الصور)</h3>
+<div class="grid grid-cols-1 gap-4">
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:bg-surface-container transition-colors cursor-pointer group" onclick="document.getElementById('file-upload').click()">
+<input class="hidden" id="file-upload" multiple="" type="file">
+<span class="material-symbols-outlined text-5xl text-outline group-hover:text-primary transition-colors">cloud_upload</span>
+<div class="text-center">
+<p class="font-bold text-primary">اضغط هنا لرفع الملفات أو اسحبها وأفلتها</p>
+<p class="text-sm text-on-surface-variant mt-1">يمكنك رفع الشهادة الثانوية، الرقم الوطني، وصورة شخصية (بحد أقصى 10MB)</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-4">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" required="" type="checkbox">
+<label class="text-sm text-on-surface-variant">أقر بأن جميع البيانات المدخلة صحيحة وأتحمل المسؤولية القانونية حيال ذلك.</label>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-bold text-headline-md hover:shadow-lg hover:-translate-y-1 transition-all" type="submit">إرسال الطلب</button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-20 bg-primary border-t-4 border-secondary-container">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto px-margin-desktop py-16">
+<div class="col-span-1 md:col-span-2">
+<span class="text-headline-md font-headline-md text-secondary-fixed block mb-6">جامعة الحاضرة</span>
+<p class="text-primary-fixed-dim font-body-md mb-8 max-w-md">
+                    مؤسسة تعليمية رائدة في مدينة بنغازي، نسعى لتقديم تعليم نوعي يربط بين المهارات التطبيقية والمعارف الأكاديمية لبناء جيل قادر على المنافسة عالمياً.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-secondary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-secondary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6">روابط سريعة</h4>
+<ul class="space-y-4">
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer" href="#">بنغازي - منطقة فينيسيا</a></li>
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer" href="{{DATA:SCREEN:SCREEN_2}}">الرؤية والرسالة</a></li>
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer" href="{{DATA:SCREEN:SCREEN_7}}">خارطة الموقع</a></li>
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer" href="#">سياسة الخصوصية</a></li>
+<li class=""><a class="text-secondary-fixed hover:text-on-primary font-bold transition-colors cursor-pointer" href="../al_hadhara_university_website/admin.html">بوابة الإدارة (لوحة التحكم)</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6">الدعم والتحقق</h4>
+<ul class="space-y-4">
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer" href="{{DATA:SCREEN:SCREEN_5}}">التحقق من الشهادات</a></li>
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer" href="{{DATA:SCREEN:SCREEN_2}}">مركز مساعدة الطلاب</a></li>
+<li class=""><a class="text-primary-fixed-dim hover:text-on-primary transition-colors cursor-pointer" href="{{DATA:SCREEN:SCREEN_7}}">الأسئلة الشائعة</a></li>
+</ul>
+</div>
+</div>
+<div class="bg-primary-container py-6">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-primary-fixed-dim text-sm">© 2024 جامعة الحاضرة - فرع بنغازي. جميع الحقوق محفوظة.</p>
+<div class="flex gap-6 text-sm text-primary-fixed-dim">
+<span class="">صنع بفخر في ليبيا</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- Success Modal -->
+<div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+  <div class="absolute inset-0 bg-primary/60 backdrop-blur-sm transition-opacity" onclick="closeSuccessModal()"></div>
+  <div class="bg-white rounded-2xl border border-outline-variant/30 shadow-2xl p-8 max-w-lg w-full mx-4 z-10 transform transition-all duration-300 relative text-center">
+    <div class="w-16 h-16 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center mx-auto mb-6 shadow-md">
+      <span class="material-symbols-outlined text-4xl font-bold" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+    </div>
+    <h3 class="text-2xl font-bold text-primary mb-2">تم تقديم طلبك بنجاح!</h3>
+    <p class="text-on-surface-variant text-sm mb-6">نشكرك على اهتمامك بالانضمام لجامعة الحاضرة. تم استلام طلبك وهو قيد المراجعة حالياً وسنقوم بالتواصل معك بعد مراجعته.</p>
+    
+    <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/20 mb-6 flex flex-col items-center justify-center">
+      <span class="text-xs text-on-surface-variant mb-1">الرقم المرجعي للطلب</span>
+      <span id="ref-number" class="text-2xl font-bold text-secondary tracking-widest">ALH-2026-XXXX</span>
+    </div>
+
+    <div class="text-right space-y-3 border-t border-outline-variant/20 pt-4 mb-6">
+      <div class="flex justify-between text-sm"><span class="text-on-surface-variant">الاسم الكامل:</span> <span id="modal-student-name" class="font-bold text-primary"></span></div>
+      <div class="flex justify-between text-sm"><span class="text-on-surface-variant">الرقم الوطني:</span> <span id="modal-national-id" class="font-bold text-primary"></span></div>
+      <div class="flex justify-between text-sm"><span class="text-on-surface-variant">الكلية المطلوبة:</span> <span id="modal-college" class="font-bold text-primary"></span></div>
+    </div>
+
+    <button onclick="closeSuccessModal()" class="w-full bg-primary text-white py-3 rounded-xl font-bold hover:bg-primary-container transition-colors shadow-md">حسناً، فهمت</button>
+  </div>
+</div>
+
+<script>
+    // Micro-interactions and effects
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return; // Do nothing for empty hashtags
+            try {
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    e.preventDefault();
+                    targetEl.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+    });
+
+    // Simple file upload interaction
+    const fileInput = document.getElementById('file-upload');
+    if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+            const filesCount = e.target.files.length;
+            if (filesCount > 0) {
+                const dropzone = fileInput.closest('div');
+                dropzone.querySelector('p.font-bold').innerText = `تم اختيار ${filesCount} ملفات بنجاح`;
+                dropzone.classList.add('bg-surface-container-high');
+                dropzone.classList.remove('border-dashed');
+                dropzone.style.borderColor = '#735c00';
+            }
+        });
+    }
+
+    // Form Submission and storage in localStorage
+    const form = document.getElementById('registration-form');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('student-name').value;
+            const nationalId = document.getElementById('national-id').value;
+            const email = document.getElementById('student-email').value;
+            const phone = document.getElementById('student-phone').value;
+            const college = document.getElementById('requested-college').value;
+            const gradYear = document.getElementById('graduation-year').value;
+            
+            // Collect files metadata
+            const fileNames = [];
+            const files = document.getElementById('file-upload').files;
+            for(let i=0; i<files.length; i++) {
+                fileNames.push({
+                    name: files[i].name,
+                    size: (files[i].size / (1024 * 1024)).toFixed(2) + ' MB'
+                });
+            }
+            
+            // Fallback mock files if user didn't select files for testing
+            if(fileNames.length === 0) {
+                fileNames.push({name: 'الشهادة_الثانوية_القسم_العلمي.pdf', size: '1.45 MB'});
+                fileNames.push({name: 'صورة_الرقم_الوطني.jpg', size: '0.62 MB'});
+            }
+            
+            // Generate Reference Number
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            const refNum = `ALH-2026-${rand}`;
+            
+            const request = {
+                id: refNum,
+                name: name,
+                nationalId: nationalId,
+                email: email,
+                phone: phone,
+                college: college,
+                gradYear: gradYear,
+                files: fileNames,
+                date: new Date().toLocaleDateString('ar-LY', {year: 'numeric', month: 'long', day: 'numeric'}),
+                status: 'Pending', // Pending, Accepted, Rejected, Study
+                notes: ''
+            };
+            
+            // Save to LocalStorage
+            let admissions = JSON.parse(localStorage.getItem('university_admissions') || '[]');
+            admissions.unshift(request);
+            localStorage.setItem('university_admissions', JSON.stringify(admissions));
+            
+            // Populate Modal details
+            document.getElementById('ref-number').innerText = refNum;
+            document.getElementById('modal-student-name').innerText = name;
+            document.getElementById('modal-national-id').innerText = nationalId;
+            document.getElementById('modal-college').innerText = college;
+            
+            // Show Success Modal
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('hidden');
+            
+            // Reset Form and dropzone
+            form.reset();
+            const dropzone = fileInput.closest('div');
+            dropzone.querySelector('p.font-bold').innerText = 'اضغط هنا لرفع الملفات أو اسحبها وأفلتها';
+            dropzone.classList.remove('bg-surface-container-high');
+            dropzone.classList.add('border-dashed');
+            dropzone.style.borderColor = '';
+        });
+    }
+
+    function closeSuccessModal() {
+        document.getElementById('success-modal').classList.add('hidden');
+    }
+
+    // Dark Mode Logic
+    function initTheme() {
+        const theme = localStorage.getItem('theme') || 'light';
+        if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+            updateThemeToggleIcons(true);
+        } else {
+            document.documentElement.classList.remove('dark');
+            updateThemeToggleIcons(false);
+        }
+    }
+
+    function toggleTheme() {
+        if (document.documentElement.classList.contains('dark')) {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            updateThemeToggleIcons(false);
+        } else {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            updateThemeToggleIcons(true);
+        }
+    }
+
+    function updateThemeToggleIcons(isDark) {
+        const icons = document.querySelectorAll('.theme-toggle-icon');
+        icons.forEach(icon => {
+            icon.innerText = isDark ? 'light_mode' : 'dark_mode';
+        });
+    }
+
+    // Smooth scroll to hash on load (e.g. from homepage registration buttons)
+    window.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        if (window.location.hash) {
+            const target = document.querySelector(window.location.hash);
+            if (target) {
+                setTimeout(() => {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }, 300);
+            }
+        }
+    });
+</script>
+</body>
+</html>

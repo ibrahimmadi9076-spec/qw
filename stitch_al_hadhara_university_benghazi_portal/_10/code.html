@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>جامعة الحاضرة - كلية الهندسة</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#43474e",
+                    "primary-fixed": "#d6e3ff",
+                    "inverse-surface": "#233144",
+                    "primary-container": "#1a365d",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "tertiary-container": "#333638",
+                    "surface-dim": "#ccdbf4",
+                    "on-secondary-fixed-variant": "#574500",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#d5e3fd",
+                    "on-tertiary-fixed": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-container-low": "#eff4ff",
+                    "surface-container-highest": "#d5e3fd",
+                    "outline": "#74777f",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#455f88",
+                    "surface-container": "#e6eeff",
+                    "tertiary": "#1d2123",
+                    "secondary-container": "#fed65b",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed-dim": "#e9c349",
+                    "secondary": "#735c00",
+                    "on-surface": "#0d1c2f",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#dde9ff",
+                    "on-tertiary-container": "#9c9fa1",
+                    "on-secondary-fixed": "#241a00",
+                    "tertiary-fixed": "#e0e3e5",
+                    "on-error-container": "#93000a",
+                    "on-background": "#0d1c2f",
+                    "primary-fixed-dim": "#adc7f7",
+                    "primary": "#002045",
+                    "outline-variant": "#c4c6cf",
+                    "on-primary-container": "#86a0cd",
+                    "on-secondary-container": "#745c00",
+                    "background": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "inverse-primary": "#adc7f7",
+                    "on-primary-fixed": "#001b3c",
+                    "secondary-fixed": "#ffe088",
+                    "surface": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "40px",
+                    "container-max": "1280px",
+                    "base-unit": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Cairo"],
+                    "label-sm": ["Cairo"],
+                    "display-lg-mobile": ["Cairo"],
+                    "display-lg": ["Cairo"],
+                    "body-lg": ["Cairo"],
+                    "body-md": ["Cairo"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-sm": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Cairo', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .hero-gradient { background: linear-gradient(rgba(0, 32, 69, 0.85), rgba(0, 32, 69, 0.7)); }
+        .card-hover:hover { transform: translateY(-8px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-background text-on-background overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 max-w-container-max mx-auto bg-surface/80 backdrop-blur-md border-b border-outline-variant shadow-sm glass-nav">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary">جامعة الحاضرة - فرع بنغازي</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">الرئيسية</a>
+<a class="text-secondary border-b-2 border-secondary pb-1 font-bold font-label-sm text-label-sm" href="#">الكليات</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">القبول</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">الأبحاث</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">عن الجامعة</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="bg-surface-container rounded-full pr-10 pl-4 py-2 border-none focus:ring-2 focus:ring-primary w-48 transition-all" placeholder="بحث..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-sm text-label-sm hover:bg-primary-container transition-all active:scale-95">بوابة الطالب</button>
+</div>
+</nav>
+<!-- SideNavBar (Contextual for Faculty Page) -->
+<aside class="hidden lg:flex flex-col w-64 fixed right-0 top-20 bottom-0 p-4 bg-surface-container-low border-r border-outline-variant shadow-md z-40">
+<div class="flex flex-col items-center mb-8 pt-4">
+<div class="w-20 h-20 bg-primary-container rounded-xl flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">كلية الهندسة</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-center opacity-80">التميز في التعليم الهندسي</p>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container rounded-lg font-bold transition-all">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+<span>حول الكلية</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-transform hover:translate-x-[-4px]">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span>الأقسام</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-transform hover:translate-x-[-4px]">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>أعضاء هيئة التدريس</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-transform hover:translate-x-[-4px]">
+<span class="material-symbols-outlined" data-icon="apartment">apartment</span>
+<span>المرافق</span>
+</a>
+</nav>
+<button class="mt-auto mb-4 bg-secondary text-on-secondary px-4 py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">mail</span>
+            تواصل معنا
+        </button>
+</aside>
+<main class="lg:pr-64 pt-20">
+<!-- Hero Section -->
+<section class="relative h-[819px] flex items-center overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A grand, modern architectural shot of a university engineering campus featuring clean glass facades and geometric concrete structures. The lighting is early morning golden hour, casting long shadows and creating a prestigious, academic atmosphere with deep navy and gold accents in the environment. High-end professional architectural photography style." style="background-image: url('https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg')"></div>
+<div class="absolute inset-0 hero-gradient"></div>
+
+<div class="relative z-10 px-margin-desktop max-w-4xl text-right">
+<div class="inline-flex items-center gap-2 bg-secondary/20 border border-secondary/30 px-4 py-2 rounded-full mb-6 backdrop-blur-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-secondary font-label-sm text-label-sm tracking-wide">التميز الهندسي من أجل المستقبل</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-primary mb-6">كلية الهندسة بجامعة الحاضرة</h1>
+<p class="font-body-lg text-body-lg text-primary-fixed leading-relaxed mb-8 max-w-2xl">
+                    نحن نصقل عقول المبتكرين ونبني مهارات المستقبل من خلال بيئة أكاديمية متطورة تجمع بين الأصالة العلمية وأحدث التقنيات الهندسية العالمية.
+                </p>
+<div class="flex gap-4">
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-xl font-headline-md text-headline-md flex items-center gap-3 shadow-xl hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined">assignment_ind</span>
+                        سجل الآن
+                    </button>
+<button class="border-2 border-primary-fixed text-primary-fixed px-8 py-4 rounded-xl font-headline-md text-headline-md hover:bg-white/10 transition-all backdrop-blur-sm">
+                        دليل الكلية
+                    </button>
+</div>
+</div>
+</section>
+<!-- Statistics Section (Quick Stats) -->
+<section class="py-12 bg-white relative z-20">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<div class="text-center p-8 border-r border-outline-variant last:border-none">
+<span class="block font-display-lg text-display-lg text-primary mb-1">1200+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">طالب وطالبة</span>
+</div>
+<div class="text-center p-8 border-r border-outline-variant last:border-none">
+<span class="block font-display-lg text-display-lg text-secondary mb-1">45+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">معمل متخصص</span>
+</div>
+<div class="text-center p-8 border-r border-outline-variant last:border-none">
+<span class="block font-display-lg text-display-lg text-primary mb-1">15</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">عاماً من الخبرة</span>
+</div>
+<div class="text-center p-8 border-r border-outline-variant last:border-none">
+<span class="block font-display-lg text-display-lg text-secondary mb-1">98%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">توظيف الخريجين</span>
+</div>
+</div>
+</div>
+</section>
+<!-- About Faculty Section -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="space-y-8">
+<h2 class="font-display-lg text-display-lg text-primary relative inline-block">
+                        رؤيتنا ورسالتنا
+                        <span class="absolute bottom-[-10px] right-0 w-24 h-1.5 bg-secondary rounded-full"></span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-loose">
+                        تأسست كلية الهندسة لتكون صرحاً علمياً رائداً في ليبيا، تهدف إلى إعداد مهندسين متميزين يمتلكون المهارات الفنية والقيادية اللازمة لمواجهة تحديات العصر. نحن نؤمن بأن الهندسة هي عصب التطور، لذا نسعى جاهدين لتوفير برامج أكاديمية معتمدة دولياً.
+                    </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="p-6 bg-surface-container rounded-2xl border-r-4 border-secondary">
+<span class="material-symbols-outlined text-secondary mb-4 text-3xl">lightbulb</span>
+<h4 class="font-headline-md text-headline-md text-primary mb-2">الرؤية</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">الريادة العالمية في التعليم الهندسي والبحث العلمي والابتكار المستدام.</p>
+</div>
+<div class="p-6 bg-surface-container rounded-2xl border-r-4 border-primary">
+<span class="material-symbols-outlined text-primary mb-4 text-3xl">rocket_launch</span>
+<h4 class="font-headline-md text-headline-md text-primary mb-2">الرسالة</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">تمكين الطلاب بالمعرفة الحديثة وتطبيق الأخلاقيات المهنية في حل المشكلات.</p>
+</div>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-secondary/10 rounded-full blur-3xl group-hover:bg-secondary/20 transition-all"></div>
+<div class="rounded-3xl overflow-hidden shadow-2xl relative">
+<img class="w-full aspect-[4/5] object-cover" data-alt="A wide-angle interior shot of a sophisticated, modern university engineering hall with students collaborating on a large drafting table. The room features high ceilings, industrial aesthetics mixed with premium wood finishes, and large windows with bright natural light. The atmosphere is professional and innovative, reflecting a high-end academic setting." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="absolute inset-0 border-8 border-white/20 m-6 rounded-2xl pointer-events-none"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Academic Departments Section (Cards) -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-display-lg text-primary mb-4">الأقسام العلمية</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">تضم الكلية تخصصات نوعية تلبي احتياجات سوق العمل المتنامي وتدفع عجلة التطور العمراني والصناعي.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Dept 1 -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-outline-variant card-hover relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-1 bg-secondary group-hover:w-full transition-all duration-500"></div>
+<div class="w-16 h-16 bg-primary-container rounded-2xl flex items-center justify-center mb-6 text-secondary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">هندسة العمارة</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">دمج الفن بالتكنولوجيا لخلق فضاءات عمرانية مستدامة وجمالية تعزز جودة الحياة.</p>
+<a class="text-secondary font-bold flex items-center gap-2 hover:gap-4 transition-all" href="#">
+                            اكتشف المزيد
+                            <span class="material-symbols-outlined">arrow_back</span>
+</a>
+</div>
+<!-- Dept 2 -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-outline-variant card-hover relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-1 bg-primary group-hover:w-full transition-all duration-500"></div>
+<div class="w-16 h-16 bg-surface-container rounded-2xl flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">foundation</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">الهندسة المدنية</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">تأهيل كوادر قادرة على تصميم وتنفيذ البنية التحتية والمنشآت الضخمة بأعلى معايير السلامة.</p>
+<a class="text-secondary font-bold flex items-center gap-2 hover:gap-4 transition-all" href="#">
+                            اكتشف المزيد
+                            <span class="material-symbols-outlined">arrow_back</span>
+</a>
+</div>
+<!-- Dept 3 -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-outline-variant card-hover relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-1 bg-secondary group-hover:w-full transition-all duration-500"></div>
+<div class="w-16 h-16 bg-primary-container rounded-2xl flex items-center justify-center mb-6 text-secondary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">memory</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">هندسة الحاسوب</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">التركيز على النظم المدمجة، الذكاء الاصطناعي، وتطوير البنى التكنولوجية المتطورة.</p>
+<a class="text-secondary font-bold flex items-center gap-2 hover:gap-4 transition-all" href="#">
+                            اكتشف المزيد
+                            <span class="material-symbols-outlined">arrow_back</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Faculty Members Section -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16">
+<div class="mb-6 md:mb-0">
+<h2 class="font-display-lg text-display-lg text-primary mb-2">نخبة الكادر التدريسي</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">علماء وخبراء يكرسون جهودهم للبحث العلمي والتدريس.</p>
+</div>
+<button class="bg-surface-container px-6 py-3 rounded-full font-bold text-primary flex items-center gap-2 hover:bg-primary hover:text-white transition-all">
+                    عرض كافة الأساتذة
+                    <span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Professor 1 -->
+<div class="text-center group">
+<div class="relative mb-6 mx-auto w-48 h-48">
+<div class="absolute inset-0 bg-secondary rounded-full -rotate-6 scale-105 group-hover:rotate-0 transition-transform"></div>
+<img class="w-48 h-48 rounded-full object-cover relative z-10 border-4 border-white shadow-lg" data-alt="A professional headshot of a senior professor in a clean studio setting. The subject is wearing a formal navy blazer, smiling confidently. The lighting is soft and high-key, suitable for an academic profile. Dark navy and subtle gold accents are in the background to match the university's brand identity." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">د. أحمد الزهراني</h4>
+<p class="text-secondary font-bold mb-2">خبير الهندسة الإنشائية</p>
+<p class="text-on-surface-variant text-label-sm font-label-sm opacity-70">دكتوراه من جامعة ميونيخ للتقنية</p>
+</div>
+<!-- Professor 2 -->
+<div class="text-center group">
+<div class="relative mb-6 mx-auto w-48 h-48">
+<div class="absolute inset-0 bg-primary rounded-full rotate-6 scale-105 group-hover:rotate-0 transition-transform"></div>
+<img class="w-48 h-48 rounded-full object-cover relative z-10 border-4 border-white shadow-lg" data-alt="A professional academic portrait of a middle-aged female professor with a focused and friendly expression. She is in a modern office background with bookshelves. The lighting is natural and bright, conveying expertise and accessibility. Professional photography style with a color palette of navy, gold, and white." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">د. سارة المنصوري</h4>
+<p class="text-secondary font-bold mb-2">رئيس قسم الحاسوب</p>
+<p class="text-on-surface-variant text-label-sm font-label-sm opacity-70">خبير في الذكاء الاصطناعي</p>
+</div>
+<!-- Professor 3 -->
+<div class="text-center group">
+<div class="relative mb-6 mx-auto w-48 h-48">
+<div class="absolute inset-0 bg-secondary rounded-full -rotate-3 scale-105 group-hover:rotate-0 transition-transform"></div>
+<img class="w-48 h-48 rounded-full object-cover relative z-10 border-4 border-white shadow-lg" data-alt="A distinguished male professor with grey hair, wearing glasses and a formal suit. He has a scholarly and authoritative demeanor. Set in a blurred university courtyard background. The shot is polished with a clean academic aesthetic, utilizing the university's deep blue and gold tones." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">د. مصطفى كمال</h4>
+<p class="text-secondary font-bold mb-2">أستاذ التصميم المعماري</p>
+<p class="text-on-surface-variant text-label-sm font-label-sm opacity-70">زميل الجمعية الملكية للمهندسين</p>
+</div>
+<!-- Professor 4 -->
+<div class="text-center group">
+<div class="relative mb-6 mx-auto w-48 h-48">
+<div class="absolute inset-0 bg-primary rounded-full rotate-3 scale-105 group-hover:rotate-0 transition-transform"></div>
+<img class="w-48 h-48 rounded-full object-cover relative z-10 border-4 border-white shadow-lg" data-alt="A younger academic professor in a modern tech-integrated classroom environment. He is wearing a smart-casual shirt, smiling, and looks forward-thinking. The background has subtle technological elements like digital boards. The lighting is crisp and modern, aligning with the innovative university theme." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">د. عمر الخالد</h4>
+<p class="text-secondary font-bold mb-2">خبير الأنظمة الذكية</p>
+<p class="text-on-surface-variant text-label-sm font-label-sm opacity-70">باحث في تقنيات الروبوتات</p>
+</div>
+</div>
+</section>
+<!-- Facilities & Labs Section -->
+<section class="py-24 bg-primary text-on-primary">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-display-lg mb-4">المرافق والمعامل</h2>
+<p class="font-body-lg text-body-lg text-primary-fixed max-w-2xl mx-auto opacity-90">بيئة تعليمية مجهزة بأحدث الوسائل التكنولوجية لدعم الجانب التطبيقي والبحثي.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Facility 1 -->
+<div class="relative group rounded-3xl overflow-hidden aspect-square">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A high-tech university engineering lab featuring industrial robotic arms, high-precision measuring tools, and clean workstations. The room is brightly lit with cool white LED lighting. The floor is polished concrete. The atmosphere is sterile yet technologically advanced, reflecting a professional research facility." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 p-8">
+<h4 class="font-headline-md text-headline-md text-secondary-fixed mb-2">معمل الروبوتات</h4>
+<p class="font-body-md text-body-md text-white opacity-80">تجارب عملية في التحكم الآلي والذكاء الاصطناعي.</p>
+</div>
+</div>
+<!-- Facility 2 -->
+<div class="relative group rounded-3xl overflow-hidden aspect-square">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A modern university library with tall shelves filled with academic journals, comfortable study pods with integrated power outlets, and sleek glass partitions. The lighting is warm and inviting for deep study sessions. The design features wood accents and deep blue carpet, representing a prestigious academic resource center." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 p-8">
+<h4 class="font-headline-md text-headline-md text-secondary-fixed mb-2">المكتبة الهندسية</h4>
+<p class="font-body-md text-body-md text-white opacity-80">آلاف المراجع الورقية والرقمية في متناول الطلاب.</p>
+</div>
+</div>
+<!-- Facility 3 -->
+<div class="relative group rounded-3xl overflow-hidden aspect-square">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A civil engineering testing lab featuring large structural testing machines, concrete samples, and high-precision sensors. The space is industrial but clean and organized. Engineering students in white lab coats are visible in the background. The lighting is functional and bright, highlighting the rigorous testing environment." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 p-8">
+<h4 class="font-headline-md text-headline-md text-secondary-fixed mb-2">مركز اختبارات المواد</h4>
+<p class="font-body-md text-body-md text-white opacity-80">تطبيق معايير الجودة العالمية في البناء والتشييد.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 px-margin-desktop text-center bg-white">
+<div class="max-w-3xl mx-auto space-y-8">
+<h2 class="font-display-lg text-display-lg text-primary">ابدأ رحلتك الهندسية اليوم</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    انضم إلى آلاف الطلاب الذين اختاروا التميز. باب القبول مفتوح الآن للفصل الدراسي القادم. اكتشف برامجنا الأكاديمية وكن جزءاً من بناة المستقبل.
+                </p>
+<div class="flex flex-wrap justify-center gap-4">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-xl font-bold shadow-lg hover:shadow-primary/20 transition-all active:scale-95">تقديم الطلب</button>
+<button class="bg-secondary text-on-secondary px-10 py-4 rounded-xl font-bold shadow-lg hover:shadow-secondary/20 transition-all active:scale-95">تحديد موعد زيارة</button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-12 px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter bg-primary border-t-4 border-secondary text-on-primary">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-headline-md text-headline-md text-secondary-fixed">جامعة الحاضرة - بنغازي</span>
+<p class="text-primary-fixed opacity-80 text-center md:text-right font-label-sm text-label-sm">منارة العلم والمعرفة في قلب مدينة بنغازي.</p>
+</div>
+<div class="flex gap-8 items-center">
+<a class="text-primary-fixed hover:text-secondary-fixed-dim hover:underline transition-all font-label-sm text-label-sm" href="#">سياسة الخصوصية</a>
+<a class="text-primary-fixed hover:text-secondary-fixed-dim hover:underline transition-all font-label-sm text-label-sm" href="#">اتصل بنا</a>
+<a class="text-primary-fixed hover:text-secondary-fixed-dim hover:underline transition-all font-label-sm text-label-sm" href="#">خريطة الموقع</a>
+<a class="text-primary-fixed hover:text-secondary-fixed-dim hover:underline transition-all font-label-sm text-label-sm" href="#">التوظيف</a>
+</div>
+<div class="flex flex-col items-center md:items-end gap-2">
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed transition-colors">public</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed transition-colors">alternate_email</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed transition-colors">phone_in_talk</span>
+</div>
+<p class="text-primary-fixed font-label-sm text-label-sm opacity-60">© 2024 جامعة الحاضرة - فرع بنغازي. جميع الحقوق محفوظة.</p>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interactions and simple animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Apply entry animations to sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'all 0.8s ease-out';
+                observer.observe(section);
+            });
+        });
+
+        // Simple smooth scroll for sidebar links
+        document.querySelectorAll('aside a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Simulation of navigation
+                document.querySelectorAll('aside a').forEach(a => {
+                    a.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                    a.classList.add('text-on-surface-variant');
+                });
+                this.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                this.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>
